@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/design-history.md": {
+      "pageVersion": "sha256:bd06013d0abc7b0a28e602882c1c81de2c333300d7f6d32bbc6c7a9cd28a844b",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "7bc89e49-ddc4-4ade-8605-7921c3304ce6",
+      "gitHead": "72aec90cf9a832b91abe6249781c8d30acea6614",
+      "sourceFingerprint": "sha256:eadc1a3591dce1ff7be6cc5e97c597e4aff596027b6a283af038afe26563e5d3"
+    },
+    "/openwiki/architecture/hook-decision-flow.md": {
+      "pageVersion": "sha256:c8ea68e42d227d7f326aae96f3c9b6f4e386c582299299172f1ec6ee73682b0b",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "7bc89e49-ddc4-4ade-8605-7921c3304ce6",
+      "gitHead": "72aec90cf9a832b91abe6249781c8d30acea6614",
+      "sourceFingerprint": "sha256:eadc1a3591dce1ff7be6cc5e97c597e4aff596027b6a283af038afe26563e5d3"
+    },
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:b46b7ef2cd43b71e9cc11ea527ea9774b80a327bdbfa044ca8b44de9be445d60",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "7bc89e49-ddc4-4ade-8605-7921c3304ce6",
+      "gitHead": "72aec90cf9a832b91abe6249781c8d30acea6614",
+      "sourceFingerprint": "sha256:eadc1a3591dce1ff7be6cc5e97c597e4aff596027b6a283af038afe26563e5d3"
+    },
+    "/openwiki/domain/audit-log.md": {
+      "pageVersion": "sha256:0a847d4f00ab560000a4b84aaa3a4c9d93f2c0260eed4c6bd36046aa0810d6a4",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "7bc89e49-ddc4-4ade-8605-7921c3304ce6",
+      "gitHead": "72aec90cf9a832b91abe6249781c8d30acea6614",
+      "sourceFingerprint": "sha256:eadc1a3591dce1ff7be6cc5e97c597e4aff596027b6a283af038afe26563e5d3"
+    }
+  }
+}
