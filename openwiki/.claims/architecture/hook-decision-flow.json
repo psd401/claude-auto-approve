@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c8ea68e42d227d7f326aae96f3c9b6f4e386c582299299172f1ec6ee73682b0b",
+  "claims": [
+    {
+      "id": "claim_e0e826d4d8884a3c830c01ee970874fd",
+      "statement": "The hook's only decision channel is stdout: it prints either the single allow JSON line or nothing, and it never prints a deny decision; a blocked, asked, or skipped request is expressed by silence.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L153-L157",
+          "version": "repo-lines-v1:sha256:b6cde91773cb53ace2f5b3e63162463907b32330b03604385f4091ea6e4f67dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdlMDBhYWU4NjAzMTBlODQ5ZjkzZDRkYTdlYzBhMzU2ZTU4ZGMxZTBlMDgxMDRkYWYyODJjNjJlZjQ5YjZlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFlZGYwYmZjZGFlM2I1ZjFlOWJjMzg3ZDMyYmI3YmQxOTBhODYwMzk4NDE1NWRiNDdkYTI1NDQ5ZDU0MWUyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQzMTk1NDk4N2IxNjZhODJiYTE3MjNkYjM4MTMyM2U2ZjNjNmNhZGVmODMxNTUwYWUzYWJmOTYwOGJhNjY1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjAyMTNlMTY3ZGRmYTk4MDgxNjEzYmE1OWI0MmJhNDcxM2NiODljMjc4MjMzNjg2YzQyZGUyMDVkNWI0ZDcwNSJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L171-L171",
+          "version": "repo-lines-v1:sha256:28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhkM2I5ZTg4MGE3Nzk3NTQ5M2RjN2UzNTkxNDRjMDI5NWE0ZjY5NGNmZTBhZjRmOTI4YzIyMzA3YmM1YzMyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhkM2I5ZTg4MGE3Nzk3NTQ5M2RjN2UzNTkxNDRjMDI5NWE0ZjY5NGNmZTBhZjRmOTI4YzIyMzA3YmM1YzMyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGY2NTVjYmJhODQ3N2Q5ZDA2N2U1OGRlNWZmMGI3MTM2ZTRhMzgwN2MwMDk3OTNjZjAzYzUyOThjYzgzNmE1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8565bc82f9b464290918f4834b770ef",
+      "statement": "Every exit path of auto-approve-safe.sh is an exit 0, enforced by the ERR trap and explicit exits, so the exit status does not carry the decision.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L171-L171",
+          "version": "repo-lines-v1:sha256:28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhkM2I5ZTg4MGE3Nzk3NTQ5M2RjN2UzNTkxNDRjMDI5NWE0ZjY5NGNmZTBhZjRmOTI4YzIyMzA3YmM1YzMyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhkM2I5ZTg4MGE3Nzk3NTQ5M2RjN2UzNTkxNDRjMDI5NWE0ZjY5NGNmZTBhZjRmOTI4YzIyMzA3YmM1YzMyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGY2NTVjYmJhODQ3N2Q5ZDA2N2U1OGRlNWZmMGI3MTM2ZTRhMzgwN2MwMDk3OTNjZjAzYzUyOThjYzgzNmE1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L19-L22",
+          "version": "repo-lines-v1:sha256:773173619f9fd1a8638718a82853a133b9783f55c93db6e7c421ebdd0f310dd2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyOGIyZDgxOWFjMWRhMDMwYTQ0MjM3MjJlYzNiM2ViODg4NzJmYmJiNTc3MTBlMjBmMzM1NTcyOGFkY2E2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIzNWYwOWEzNGU4Zjg3MWVkMjQzZTc5OGZlMzM3YzQ5YjY0ZTYwOGYzZWI3Nzc1ZTQ0MmY1NDg4NmE1YjczYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ4M2E5ZmI1OGUxNzYxMTNiNDAzYjdkZDA1ZmZiMjA5NTU3NWE0MGQ4MDUxMzMzMGY0NjA1NzJmYWNmZmI0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU5Njc4Y2VjNzhkN2UwNWNlZTZmMmE2Y2I2MjczM2VjYjE1ZWUxOWNmOThhMGQyZmJmN2FhZDM3NTgwZGU5NSJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L6-L6",
+          "version": "repo-lines-v1:sha256:ed2027d1e534904dad37db105a4ecff0a1d765812cb35651be141d02a542ef63:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQyMDI3ZDFlNTM0OTA0ZGFkMzdkYjEwNWE0ZWNmZjBhMWQ3NjU4MTJjYjM1NjUxYmUxNDFkMDJhNTQyZWY2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQyMDI3ZDFlNTM0OTA0ZGFkMzdkYjEwNWE0ZWNmZjBhMWQ3NjU4MTJjYjM1NjUxYmUxNDFkMDJhNTQyZWY2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTk3YWM5MTdjNjcyYzhmNzEyNjNjZTMwM2M4NGIyYTUzMjk0N2NhOWMzOTIzZWFkNmVmMzI5ZDM5ZWI4M2U3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQwM2E5NzUwZjY4NWQ4NTdhOTQ1N2RiMDk1NDkyYTRlMDU3ZTViM2Q2MWJhY2QxNWRmYWZkNWZhNTBiMGUwZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb1411bccfc5435a817fe0cf46e6541f",
+      "statement": "The script sets set -euo pipefail and trap 'exit 0' ERR, so any unhandled command failure after startup exits with no stdout, which Claude Code treats as falling back to the normal prompt.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L5-L6",
+          "version": "repo-lines-v1:sha256:813dc79d4c62dfcea4f4d809ca6eb41316bd5cc77b09635ad4fcc7044cd3bed1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmYzYzMzY2N2QwMzAwNzMxYmRkODQ0NzJkYzQyNGUxZjljNjQxNzVlYTJiYWRiNjY2NDcyZDkxYWViNGVmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQyMDI3ZDFlNTM0OTA0ZGFkMzdkYjEwNWE0ZWNmZjBhMWQ3NjU4MTJjYjM1NjUxYmUxNDFkMDJhNTQyZWY2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTllZmM2MzBjNjc3YTJhZmMwNWMyMjhhMTNjODc4NDJkNGFmNzdhMDczNjVmNzRmZTQzZWJiYTFkODhkMDFmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQwM2E5NzUwZjY4NWQ4NTdhOTQ1N2RiMDk1NDkyYTRlMDU3ZTViM2Q2MWJhY2QxNWRmYWZkNWZhNTBiMGUwZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5338316d497b4c33bc4f47fdc3ca23e0",
+      "statement": "An empty tool_name, including the case where stdin cannot be parsed by jq, exits silently before any settings are read, because jq parse errors are swallowed with || true.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L12-L19",
+          "version": "repo-lines-v1:sha256:3c35e2ac85758b15b8eadb0a6a93e49f90a72a0d02937af6592517d07bf5eb1e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JjZGEyNzU3ZjVkZDQ0MTg1NWJhMjkxZDhlNTcyYTBiYzE0MTNmMzRhYzNiYjFjMTQxMzg1OTVmZDU2NDQ3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyOGIyZDgxOWFjMWRhMDMwYTQ0MjM3MjJlYzNiM2ViODg4NzJmYmJiNTc3MTBlMjBmMzM1NTcyOGFkY2E2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTg4OTZlMDhlMDAyOTgxYzc5ZmNiNWI3YjFmOTRlYTI0OWE3YzE3MDEzMTk0ZjhhYjM2MGVhZWJlOTkxNjJkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjkzYjY5NzViOGY0NzU0ZDhkYjcxOGRhYTk1YTI2ZTMzYjM3YjhjNWI4ZDE4MWYxZGJmMmE4ZWEyYWIxNDFmNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_42d083ec1dc44edd8f523d25f408aec8",
+      "statement": "AskUserQuestion exits silently before tool-specific input extraction and before settings.json is loaded, so it is never auto-approved regardless of rules.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L21-L22",
+          "version": "repo-lines-v1:sha256:dc6e73703c40574b9b2c3408bd236ba14e8e6a96aa07621c1372a67a831a6b4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhiYWUwOTUzNDNmMDk0ZWRmZTFhYzEwM2FjYWEyYjdhZDJjYzUwYTVhMzQwYTQ2NmMyZmM0ZWQyNTY0OWRkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIzNWYwOWEzNGU4Zjg3MWVkMjQzZTc5OGZlMzM3YzQ5YjY0ZTYwOGYzZWI3Nzc1ZTQ0MmY1NDg4NmE1YjczYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZmZTJkODllYjE2Yzk2NzRkNWZlYTNkZTM1NjEwZmE5ZDU0YzY0MzY4ZTRiMDE3OWVjZDE2NDk2N2I2NjQzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU5Njc4Y2VjNzhkN2UwNWNlZTZmMmE2Y2I2MjczM2VjYjE1ZWUxOWNmOThhMGQyZmJmN2FhZDM3NTgwZGU5NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3491630f079848f3a4ca10319d0b3d1e",
+      "statement": "For Bash, the command is trimmed of leading and trailing whitespace with sed before the empty-command check and before any block matching, so leading or trailing spaces or tabs cannot evade a Bash rule; the sed trim operates per line, so every line of a multi-line command is trimmed, and interior whitespace is kept.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L25-L28",
+          "version": "repo-lines-v1:sha256:a51ba3d9b56abbb1e30226709f7bfa796443599da391efbbd667c42bdc1b71db:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEyNTk4MTdiODk5ZDIxYWY0ZDc0OGI1MTIxMWY5ZTdkNDEwYmE5MTI3MDAzMDNhNjdhNTM0Yzc2Mjg3ZDlmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQyNTA5YTgwYjM5MzMwNGEyMzg2ODYzNzBkOWU4ODZkZDdmMGU5MTI3MjgzMGYzYjY2NTU4ZjZmZmVkOTlkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTcyZGQwZmUxMzRjM2QxMWVlMDYwYjg0MTJiMmI2ZWY4Y2RiZjY2MTJhNjc5MmYxOWRiOTk4MmMxYmMxYjgyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM4NWIwNzgyYjE3ZWY2NjQ4NTllZTFiY2ZkMDcxMDZmMTc0M2FkYjY0Y2Q4ZDZiOTMyNDM5MmE5N2NlNDI2NSJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L36-L36",
+          "version": "repo-lines-v1:sha256:2fad7dc278242aa0b10b8de0ac691adbec01bdca0a3165e668f68cdb18f02d77:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZhZDdkYzI3ODI0MmFhMGIxMGI4ZGUwYWM2OTFhZGJlYzAxYmRjYTBhMzE2NWU2NjhmNjhjZGIxOGYwMmQ3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZhZDdkYzI3ODI0MmFhMGIxMGI4ZGUwYWM2OTFhZGJlYzAxYmRjYTBhMzE2NWU2NjhmNjhjZGIxOGYwMmQ3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFmYzU2ZTZmNGFmMjE4M2MwZGRkYTM2OTgyMjZjODJjYThkMTkwNGYwYTk3Y2ZmNTk4MGFkNzk0ZWI0YjJkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTc5MzBkMmI5ZDA3MTViNGRhNzAyODM1ZWFkYzgzZGUxODg5ZDk1ZDVkNDRjZTExODQ1YWJiNWZhZGIwNGQxMCJ9"
+        },
+        {
+          "resource": "repo://test-auto-approve.sh#L209-L218",
+          "version": "repo-lines-v1:sha256:266541f0cdd636cec0169a0121fe1603926e67ecb17a140aa8245299f4563b10:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MTQ4YTc1YmJkYTdmZWJhNmVjMDI1OTVlYTZjNTJkN2ZhOTMzZTc4ODFjMzVmZmYwNDkyMTk0YTkzMTNjNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OGQwNDMwYTQzY2M1OTE1YzRjODg2YzFhZDU1Yzc0ODQyMGMyYTdkMjkxODRhYmUwYjZkM2Y1YWIwMTM3MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkMzUzZjRmYWY3MjI3NzNmNjQ5MGZkM2E5ZmU4MmMzMzEyZTFmMTRjZjFlM2ZlYjg0NTE1ZDdmZTZmNmYyMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxOTQ3NTA3NjFmNWUwNmM5ZDc1ODk1MWVkZTQ0YjJiMjEyYWU4NmY1MzY0NmVjOWY5MjYzMDhhY2Q2OTllOWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_014055e10dfc4eb9b88127929ed1b39f",
+      "statement": "A Bash request whose trimmed command is empty exits silently, and Read, Write, and Edit requests with an empty file_path are not exited early; they continue to rule evaluation with an empty input.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L29-L36",
+          "version": "repo-lines-v1:sha256:131a7c08b56414aed6cf9229b3c131057cbd074bcc5f27504271ab8a385778bf:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAzY2MzMmVlZTNlYmZlZmMxM2M3MmZiNDZhOWNjMzBlYjBlYWFkZmNhYTI1YTE1OTg1Yjk2NGI4MjYyYjA1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZhZDdkYzI3ODI0MmFhMGIxMGI4ZGUwYWM2OTFhZGJlYzAxYmRjYTBhMzE2NWU2NjhmNjhjZGIxOGYwMmQ3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQ3ODBjYWViYWIyNDkzMTc4NzEyYzEzNTA4ZDY0MTU2ZDhmOWY1ZGFmMmJjZDdiNjQ3NjliNjI0MDZlMzQ2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTc5MzBkMmI5ZDA3MTViNGRhNzAyODM1ZWFkYzgzZGUxODg5ZDk1ZDVkNDRjZTExODQ1YWJiNWZhZGIwNGQxMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_50fc09cf7a5648e88600b13e025168f7",
+      "statement": "Tools other than Bash, Read, Write, and Edit receive an empty TOOL_INPUT; they are blocked only by a bare-tool rule or a pattern rule naming the same tool, and are otherwise approved.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L122-L140",
+          "version": "repo-lines-v1:sha256:80602188d49e2209a3c6e19b581bc5aaeb9e0280634ceb5134ddbfc8efd8b1b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMWM1MWNmODg5OTlmM2JjZDQ3YTk1NmEyM2VmMjdhMjdmZGVlYTM3NGJjMWZlZjcyNzYwZjVmZmIzZjA0NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNzI5MDVhMmQwYjhiM2IyM2I1ODc2NTA0NDc2NmUzY2FjYWNhZjkyOGEyMTVlOTQzOGZiZjFkZmRkZmIwMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMzJkN2E4OTFmNmU2YjMyZmJhODNiZjJkNzk0ZTQ3OWU1OWZmZTQ0YTY5OTFiODA4MDVhYTM5ZjZkMmJlMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMjVjNjE5ZDNkYWMxN2NhYTBkMDYxMWM0ZmM5YzEyODA2ODY2MDQwNDZmNTMwNjNhOTQwNTBkYzA4MWQ0YTMifQ"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L31-L33",
+          "version": "repo-lines-v1:sha256:dc54826098d6cb7c33ee79403f0bd98157619664db01f0019fd4796f078176bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM1ZGYzZjcyOWRmYTdlZWU2ZjkxNzY3ZDA0NWI5NmI2ZDNhYTNjMjgzYTE4NGNjMzg5ZGJhNDY5NmRlMTRlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTViNzQwZWE0ZGI4NGU3ZTNiODdhMWUxOTc1ZTlmMWUyYmEzYzY4MWZlMTFkZDQ5NjM5Y2E5NTYzNTZkNjAzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODU1MDliOTkzODg0NzhkMWY2NjhjMDQ5NTJhZjIyNmE5ODNhNzY2ZTFiNTE0OWUwNGE3Njg0YTIyOThlNTdkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ce2a342ed8547b9a64e6896ab664b1c",
+      "statement": "A missing settings file and a settings file that fails jq empty both cause a silent exit before rule extraction, so malformed JSON cannot yield empty rule sets that approve everything.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L38-L48",
+          "version": "repo-lines-v1:sha256:83bfe985658d7d16366a596da78476d9e9869f5e153aaa03767d5512ce3b7ca2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZDU1M2I1ZmEzOWE4Mzk5NzYwYjZlNjQ3ODZiYjU3OThjNmY1ZTE5YzI4YmIzNjVmZWRjZWE2MDE5YzdhNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1OTBmZTk1OGNlZTg2MmNhNjE2Nzg5MjZkOWY0MWI5MDNmNTI3MWUxMGY0ZWQ3ZjY2MDhmNGI2ZGE2MzZkMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNmQ5MWUwYzNkMDk5YjdjYWRkODkyMGExNGJmYzRhYTY3OTBmMmU1MmIyZDM3MzgyNTdhODljYTUyOGU5ZTkifQ"
+        },
+        {
+          "resource": "repo://test-auto-approve.sh#L240-L251",
+          "version": "repo-lines-v1:sha256:4ba1df226293a0918dadf38bb0875dff38f90eebd039142c7c625c57e3d0f415:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ODhhYTQ1NjU5MGQ2MzFhOTFmNDllNDA1OGRhZDBjNjZiZDQzMzcwNTNmMzU5MDFiMDYzMTI5NjUzZDc5MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Njg0ODM5ODhkZDM3ZjIyMjFjYmVjNTM3Yjk1MTlmNjViM2EzOWNhMmM0YjBjMDE4YTQ2ZjUyOGZiZDM5MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5NDM3NDVlN2FjZTU4OGNhYjBjN2Y2OTdkZjZlZDAyYWQ2ZmJlZDA3Y2Y3YzJjOTdiZTM2YjMyZDU3NDU1YzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0NDdhNGE4NzJhODExN2UzMmE2YzQ4YmUyNDkzNDk4ZTcxMGE5NWZhMmMyMmViYmIwZTA4ZGYzNDQwMjY1MGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3af2fbcd343641d19ffbea129090c4c2",
+      "statement": "Block rules are read only from permissions.deny and permissions.ask, concatenated deny first then ask; the permissions.allow key is never consulted, so allow entries cannot approve or block anything.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L50-L54",
+          "version": "repo-lines-v1:sha256:77de9abbaf864d9568ab62d7a1ae0197daf48ac546d0cd5602bd88e2325d23e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFhZDVlMGYxNTcyMWNmYTE2NjY0YjlmYWY0MTY5ZDkyZWQwZmI2YzkzNDdkMzRkZWQxNDA0ZGYwNzBmNWQ4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjEzN2E2Zjg0ODQ1NDU1YTI5ZmQxYmIxODI0OWRjMDkxYjAxYzRhNTk5MWQ0OGIzZDhkZDhmMTBlZTJiY2UyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDcwZDE3ZDQ5Yjg2MTA3N2NiNzcxNDdiNzUxNjA4MDc4Y2M1ZGI3NDU3MjUxMTkxODhhNmU5YTFkMTE4ZWM3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZhM2ZmNDc2OWNhNGYyNjZlMGMxZDNiYmU1ODY5OGFiMTUyM2I0NjE4MGMzMjA4Zjg4MWFhNGUxOTQ1ZGIwNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1fb65f63566a42839eb8f46d2fdfa42f",
+      "statement": "The deny and ask lists are read with .permissions.deny[]? and .permissions.ask[]?; because jq's ? suppresses iteration errors, a valid JSON settings file whose deny or ask value is not an array contributes no rules and does not block approval, a fail-open path that no harness case covers.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L46-L48",
+          "version": "repo-lines-v1:sha256:c9feacece0403db1bce1406e669e7dccbb3abdfe7d2d0ce7c6ec9eced438c18d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM3NGJkNzg1NDk4ODY3N2EzMjRhOTdlNjViNTMzMDJhNWRkYjI2NjcxNjRlYTMxMTkxMGY3YjYyMWZlNDRiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmMzZmIwYzMzMmQ5MmIzYzUwOGQ2M2UxNTBmMjdlMjFmMDI2NGFjZDM4ZTVmYzZiZDFiZDk5MmRlN2RiYWVhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWY2ZDkxZTBjM2QwOTliN2NhZGQ4OTIwYTE0YmZjNGFhNjc5MGYyZTUyYjJkMzczODI1N2E4OWNhNTI4ZTllOSJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L50-L51",
+          "version": "repo-lines-v1:sha256:7730ac784c0e94a9cf55b5097da41173c57b261ba4c332d602219dcea4444bc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFhZDVlMGYxNTcyMWNmYTE2NjY0YjlmYWY0MTY5ZDkyZWQwZmI2YzkzNDdkMzRkZWQxNDA0ZGYwNzBmNWQ4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkxM2E5ZDA5ZWNkZTMxYjZiZWQ5YzYwNTc0ZjI0YjIzYzUxZTUxNDI3ZmIwN2ZjMDllZTkwN2I0YTFiYjUwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDcwZDE3ZDQ5Yjg2MTA3N2NiNzcxNDdiNzUxNjA4MDc4Y2M1ZGI3NDU3MjUxMTkxODhhNmU5YTFkMTE4ZWM3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhhNmY3MzI3YmVjZjU0YzYwNzdkN2RmNWQ2Mjg2MDQ0YzY0YTMyNTJjZTQzYjlmNmMyNjljYWY0MGU4OGU4ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a79cef19e4d47db832ab605b916209c",
+      "statement": "The block loop evaluates each combined rule line and sets BLOCKED on the first match; a line that does not match the ToolName(pattern) or bare ToolName grammar is skipped with continue, so valid rules after a malformed one still apply.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L149-L149",
+          "version": "repo-lines-v1:sha256:ef99a9d06b37409f38cae39255792833c4ab884b1ca47d7f4d0b5637a1227770:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY5OWE5ZDA2YjM3NDA5ZjM4Y2FlMzkyNTU3OTI4MzNjNGFiODg0YjFjYTQ3ZDdmNGQwYjU2MzdhMTIyNzc3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY5OWE5ZDA2YjM3NDA5ZjM4Y2FlMzkyNTU3OTI4MzNjNGFiODg0YjFjYTQ3ZDdmNGQwYjU2MzdhMTIyNzc3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVhMDk0ZjllNjE4ODI1NzdlNmJkZjM0MDg3YWFhZmQ4ZWM0Y2MzYzk0NTYyYWZhYjQ1ZThjM2RmNTM5ZTQ4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTQzMTk1NDk4N2IxNjZhODJiYTE3MjNkYjM4MTMyM2U2ZjNjNmNhZGVmODMxNTUwYWUzYWJmOTYwOGJhNjY1NSJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L96-L108",
+          "version": "repo-lines-v1:sha256:d50630957615e1b0f83a557d9b85fc200a5ca67401f80cf642625dbc1032247d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2OTZmYTE2YzRiMzY0MzU5YTBlNGM5NmI1NThkODljNDA0M2EyNTdjMWIxMWUyYjBlYTY1NGIxZjg0NzI1NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTc2MDQyNmE4ZTNhODYwZGQxNTBlNmMxMTc4YmFhNmJmMTgyNGM1N2ZlODI3M2IwMmI0YTVjZTQ1M2FhNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmODAzODk1MzVjNmY0MzZjZjI4NzY5ZTg2MWM1ZGZkNTNmZjc3MTBiMTBhYmI1OGY0MDQ1YWU2Njg4NmM5NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NmQ5YWQ0NmY1YjA2MDhiOTQ1YzQxNDFkNmJkY2EyY2ZkZTRkZmZkZjcxMTQ5ZjlmYTJlZGYyZjA1ZmQ5MjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d128d61fc354447f9653b96f1f1f1dab",
+      "statement": "A rule applies to a request when its tool name equals TOOL_NAME, or when both names pass a substring test against the string 'Read Write Edit', so Read, Write, and Edit rules cross-apply; the test is a substring check rather than a whole-word check.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L110-L120",
+          "version": "repo-lines-v1:sha256:20be7ac838137a0b81aba7d4f5e8c9031422d61a472ba21079b388927a31cb8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjQ0OTExYThjMzU1OGQ3YmJlM2Q2NjJhYjhmMDNmNWExYjQwOGJlMTIxNjg4ZmE5MDJiMDAwOTY5NDU0YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTc2MDQyNmE4ZTNhODYwZGQxNTBlNmMxMTc4YmFhNmJmMTgyNGM1N2ZlODI3M2IwMmI0YTVjZTQ1M2FhNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMzJkN2E4OTFmNmU2YjMyZmJhODNiZjJkNzk0ZTQ3OWU1OWZmZTQ0YTY5OTFiODA4MDVhYTM5ZjZkMmJlMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5MzY1YTQ0ODVjZThiNGE4NTAzZWQ5ZDhiNzVhYjk5ODY2MGMxMTA0NDk0MzgwNWE3ODczNzc1YzIyYTNkMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_85feaf8c7cf644b58d926988344e4fb8",
+      "statement": "When a matching rule has a pattern but the request's TOOL_INPUT is empty for a non-Bash tool, the hook blocks conservatively rather than approving.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L135-L140",
+          "version": "repo-lines-v1:sha256:20ff892b200705a540274502a84ec2a95aa202fd84ecadb72c635bf7247834c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk1MTRmZTg0YWRjZDU4NDFmOTkzYTE2ZDAzZmQwZTM5NzFhNTliZjI4M2UwYWVlM2JlOTZlYzQ0YWVjOGYwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ3MjkwNWEyZDBiOGIzYjIzYjU4NzY1MDQ0NzY2ZTNjYWNhY2FmOTI4YTIxNWU5NDM4ZmJmMWRmZGRmYjAwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmM3NjkwNzFmZTUzNTdiZGU5NzZhZjA4NGVhMzEzZWMwNmMxN2E0NWVlZTUwMjQxMWUzNzNkYTlhYjQyMjNiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2QyNWM2MTlkM2RhYzE3Y2FhMGQwNjExYzRmYzljMTI4MDY4NjYwNDA0NmY1MzA2M2E5NDA1MGRjMDgxZDRhMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_beaee96cb7bb4bdf9eb3914a4dee19bd",
+      "statement": "When BLOCKED is true the script exits with no output; otherwise it prints the allow JSON and only then appends the audit entry, so logging cannot delay or alter the printed decision.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L151-L157",
+          "version": "repo-lines-v1:sha256:5620ea3b529e918389941eadc2b9b20a4206edf055585703bc32d91080b3bc26:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZkYWNjYzE1YjM3YmNiMjM3YjNmNzdmZWU4ZjRkN2Q3NGNlNmIzODMwMWMwMmVlM2FmNDY4YzAzMzAyMDNlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFlZGYwYmZjZGFlM2I1ZjFlOWJjMzg3ZDMyYmI3YmQxOTBhODYwMzk4NDE1NWRiNDdkYTI1NDQ5ZDU0MWUyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzgwNDc1Y2ZlNmM2ZTI2MjUxZGIxODliM2NjZTE0NWFkNmFmOWRmNzM4NTc4YTgyZGVmYjExY2RkZjRjZjMyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjAyMTNlMTY3ZGRmYTk4MDgxNjEzYmE1OWI0MmJhNDcxM2NiODljMjc4MjMzNjg2YzQyZGUyMDVkNWI0ZDcwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_58604f82b03b4b7ebd5e8c4a44a4f8b1",
+      "statement": "The audit append is written with >> to LOG_FILE and errors are discarded with 2>/dev/null || true, so a logging failure cannot change the decision already printed or the exit path.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L159-L169",
+          "version": "repo-lines-v1:sha256:89814b09cd3dd0def33dd8df8657704e9dadfe255cedfe011f4474dfd1bbea87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiODY3NjdmNTM2ZDM0M2RmMzFjN2Y3NGQ1NDEwMzc2YjMxMTc5Y2M1YTJjNDQ2NjdjZDA1NmI3MmFiNDczZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMmM3Yzk2NzhjNGQ3OTdhYzM0MjE2YzNkNDAyMWZmM2QwMTBiNmFhNDhmZTI2MjM4OTdhNmNlZGFhNTM1ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNDZhYmIxZTYxMjdhY2NjMDNhODI4MzBlODlkMjJkYmRjMDYxNWUzMWFmNzA4YWNjZjU4MTA1ZjlkZGIwMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTFkYmRmYzA0MDJjZDRiYTYwZmFiMWJlMzI0NWRmZWM1NTljNWQ3YWZjN2UyMWI4N2U3OTVhNzNkMDVlNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c83763c8fa18432ba1293aec3cca683d",
+      "statement": "Settings and log paths are configurable through CLAUDE_SETTINGS and CLAUDE_PERMISSIONS_LOG, defaulting to $HOME/.claude/settings.json and $HOME/.claude/permissions.log; because set -u is active, an unset HOME aborts the script before any decision is printed, so the request prompts.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L5-L9",
+          "version": "repo-lines-v1:sha256:fa51978aa28ad0a0a674bb4bbefc6f0c88e4ee6abf3cb418615b338f7b7e1645:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmYzYzMzY2N2QwMzAwNzMxYmRkODQ0NzJkYzQyNGUxZjljNjQxNzVlYTJiYWRiNjY2NDcyZDkxYWViNGVmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYxZTkzYmZhZDcxN2VhZjJjMTVlZGFiY2U1NDUyMGZmZmQ0NjBiOGI5ODBmZjUxZWEzMGNmNmQxZDFjYWRlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTllZmM2MzBjNjc3YTJhZmMwNWMyMjhhMTNjODc4NDJkNGFmNzdhMDczNjVmNzRmZTQzZWJiYTFkODhkMDFmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjIwZDNkNDA3YjBmYjE4NDMxMDIzYWNhNWNjNzMxMzk0YjBkZWUyYWQ3MmQ0MjliMTQ5YzFjNWI1ZjFjMzQ0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d762f683b4654ec586ec91d757be7bd9",
+      "statement": "The test harness does not exercise the AskUserQuestion early exit or an unset HOME, and several approve cases and default-path prompt cases depend on whether $HOME/.claude/settings.json exists.",
+      "evidence": [
+        {
+          "resource": "repo://test-auto-approve.sh#L11-L37",
+          "version": "repo-lines-v1:sha256:bb0ab97febb4e2cf70cfa8b4c27b7e3f8bff40db291ab23b69e7920bf5823ed1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyM2FhYWRiYjU2MGFjOGRiMjU5NjYxMThkZDI0MTlkZWI1ZGQwMDU2ZWFhZWEzYzhjZGJlMmIxYjUyYjY0NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5NmI4ZWQ5NWZmYmY5NDk1NzUyMDVhZTZkZTE2ZDY1OGY5Mzk2MzRhNjNhOGY5MDk0NzZjOWIyOWZmYzRjNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3NDc0YjJiZDgyYTY2ZTgyMTllYjk3YjFhMzA4YmQxMmQ0MDhiM2I3NTllZWExNjlmYmQ1YzJhYzlhZTc5NTcifQ"
+        },
+        {
+          "resource": "repo://test-auto-approve.sh#L71-L82",
+          "version": "repo-lines-v1:sha256:8052986e197ba7bdc054d621554a58cfa05f8abcd42bc1e84f864e918e0cb415:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0YjZiNDJlNzI3ZmMyMzBlZDEwMWQxZGMzMWFlM2I2NGExNGVjMDFlY2RhNTZlODljMDI2OWEzZTAyMDE2ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZDRhYmIwOTc0ZjkwMmU4ODZiZWIzNjljODg3NjBiZDBmZjcyZTY4N2Y3OGY1NzQ5NDI4YTNiMjQ0ZDk1NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjODViZDQ5NTZlZDJlMGJjYjZjZjg2ODYwMTRmOGQzMGUzNzA4NDFhNTQ1NmIwYmMyMThmNzFmMWQyNDYzOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyZWYzMjhhYTQyZWJhNzA1OTM1YTI4OGY5YWVhMGY4MDZjMGU1MTM4MGRlNGMzM2I4ZTNmMjU5NWU1Mzg5ODcifQ"
+        },
+        {
+          "resource": "repo://test-auto-approve.sh#L85-L92",
+          "version": "repo-lines-v1:sha256:642986c756a5de2b3422d3991db35ec1770d43a04b1e7ca9e17ed2d0e6873149:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAzMTAwYmMyZWY2NzhlOGE2YTU0ZDVjZjMwNzUxMjU3MWE4ZGYzOGU1YjJiNTkxODFlZTQ3YTBhZWU2M2MxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U4YWRhNjVjMzk4NTE5NDNlY2FjNGY2YWMzZjZjYzgyNTlmY2VmNDliZWIwNGQ4NTI1ZTFkNWJlNTViNmZlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDBiZTg3MmFmOTMwOGNiNzNjZTY5MDViNjcwNjkxYjI0MDc3MGFmMDkzOTVmZmIwMmJmYzMxMzNmZGZiMzk3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFkYWUzNzRiYzU0ZWM3NjZjNWRmNDE4NGY1M2I5MTY0NWJlNzhlOWY2MjRkYzU3OTFmMWI1ZmViZTQxNDgwZSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:10:21.655Z"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0a847d4f00ab560000a4b84aaa3a4c9d93f2c0260eed4c6bd36046aa0810d6a4",
+  "claims": [
+    {
+      "id": "claim_5b0d35e85b344c0ab7ffb6cd33ef774b",
+      "statement": "The hook appends auto-approval records to a JSONL file at LOG_FILE, which defaults to $HOME/.claude/permissions.log and can be overridden with the CLAUDE_PERMISSIONS_LOG environment variable.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L9-L9",
+          "version": "repo-lines-v1:sha256:b61e93bfad717eaf2c15edabce54520fffd460b8b980ff51ea30cf6d1d1cadef:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYxZTkzYmZhZDcxN2VhZjJjMTVlZGFiY2U1NDUyMGZmZmQ0NjBiOGI5ODBmZjUxZWEzMGNmNmQxZDFjYWRlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYxZTkzYmZhZDcxN2VhZjJjMTVlZGFiY2U1NDUyMGZmZmQ0NjBiOGI5ODBmZjUxZWEzMGNmNmQxZDFjYWRlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjFlZmVlYjI4MWMxZjVjYzU1YTM3ZWVjMmI3MjU5MDFlNDI4MjUyM2IwNDk5YWJkNDAxNjA1ZjliMTRiMTZjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjIwZDNkNDA3YjBmYjE4NDMxMDIzYWNhNWNjNzMxMzk0YjBkZWUyYWQ3MmQ0MjliMTQ5YzFjNWI1ZjFjMzQ0MiJ9"
+        },
+        {
+          "resource": "repo://test-auto-approve.sh#L369-L374",
+          "version": "repo-lines-v1:sha256:b640a985916ea104ed0483621cfd2ec1303e878778a09daa06bab8898d2d2481:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwNGRiYTFiN2MwNzgyNmE3MzZkM2I4ZmY1NGFlZWIyZmVmZDA4ODE0MzQyM2JmOTg4OGIwZDdjMjNkOWM0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTczNTk5MGM5YzNmMTFjYzFhZTlkMTViYzY1OGM3N2VjMmU0YTM2YmE1YTAzOWU3ZGIyNWY5MGE5ZTdjZjM0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjkyODM5Yzg3NWEwNjNhMzAwZjc2NzBhYjhkYzE3MWE5NjA4NDFmMzA1NWE3NjQ4ZWVkY2UxZGFiOGFkM2RjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWNlZmRkZjI2YmFiZjBkOGU0OTQ5M2ZjNjhjNzUyY2UxOWE1ZGYzMzZmOWVhMzBiMGExMjIzYjBjNzVjYTY5YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b36269356e443f08ff29427b79e29c1",
+      "statement": "Only approvals are logged: a log line is written only on the path that prints the allow decision, so denied, ask-matched, prompted, and unparseable requests produce no log line.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L152-L157",
+          "version": "repo-lines-v1:sha256:8197b2540deae9668efb8f061aa2bdc5e10bd26dd1ebcfea0dda0c43d5abf794:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2MwMDY1ZDU3MWVhZTFlZGM1ZWVkMWExYmZhOGI2MDQwYWRlZjMzYzI0ZTBmNDAyZDZhMDZlMjNhZTMzMjk2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFlZGYwYmZjZGFlM2I1ZjFlOWJjMzg3ZDMyYmI3YmQxOTBhODYwMzk4NDE1NWRiNDdkYTI1NDQ5ZDU0MWUyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRmMThiOGUyMTQ5NmY2OGIyYTRjMTk2OTc4MzEyYjg5ZGZhNGNhZTE5OGZjZGJlMTU2ZDQ2MDZlY2M5NTgxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjAyMTNlMTY3ZGRmYTk4MDgxNjEzYmE1OWI0MmJhNDcxM2NiODljMjc4MjMzNjg2YzQyZGUyMDVkNWI0ZDcwNSJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L19-L22",
+          "version": "repo-lines-v1:sha256:773173619f9fd1a8638718a82853a133b9783f55c93db6e7c421ebdd0f310dd2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyOGIyZDgxOWFjMWRhMDMwYTQ0MjM3MjJlYzNiM2ViODg4NzJmYmJiNTc3MTBlMjBmMzM1NTcyOGFkY2E2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIzNWYwOWEzNGU4Zjg3MWVkMjQzZTc5OGZlMzM3YzQ5YjY0ZTYwOGYzZWI3Nzc1ZTQ0MmY1NDg4NmE1YjczYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ4M2E5ZmI1OGUxNzYxMTNiNDAzYjdkZDA1ZmZiMjA5NTU3NWE0MGQ4MDUxMzMzMGY0NjA1NzJmYWNmZmI0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU5Njc4Y2VjNzhkN2UwNWNlZTZmMmE2Y2I2MjczM2VjYjE1ZWUxOWNmOThhMGQyZmJmN2FhZDM3NTgwZGU5NSJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L39-L48",
+          "version": "repo-lines-v1:sha256:9abb023a6a63ec7453df43142dc79c2f2e30a50ef6052a69ed8e8bc7ee712a05:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1MjBjNTdlNGFjOWI3YzZjMzdmMzUyYzExYjhhYmY1NjJkNDhlYmFmN2I0OTI3MTQxYWYyNDViZjZlNzQ5NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkOTc1M2ZkMjc0NWVjZWQ2ZDNiMzUyOGMyNDdmMjlkMDdmNmMzNDk2N2UwYmI2ODkxZTU4NGNkODVhOWFiYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNmQ5MWUwYzNkMDk5YjdjYWRkODkyMGExNGJmYzRhYTY3OTBmMmU1MmIyZDM3MzgyNTdhODljYTUyOGU5ZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_83803d7c024747d1b89504e7e5c929d5",
+      "statement": "Each log entry is one JSON object with keys ts, tool, input, reason, and decision; decision is always the string \"allow\", ts is the UTC time formatted as %Y-%m-%dT%H:%M:%S with no zone suffix, input is the Bash command or the file_path for Read/Write/Edit (empty for other tools), and reason is the hook input's reason or empty.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L137-L143",
+          "version": "repo-lines-v1:sha256:e9c8a35ac78f35173fcfe5be9c0aa31ec8958044c6a26fd49d80960349d65be7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmY4ZWQ1Yzk3ODQwNDhiODAyN2RiYmFkYjFjM2I2M2VlMWE2ZDA3MDY0MDZhNGI3YTg3YzI5YmRjYjM0ZGFiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTMyZTZmZmJhZWI2OTE4Nzc3MWI2ZjQ0MTg4ZWU3NmJiY2YwY2Q1ZGI3YjlkYmQzMjMwYThiZDI5MGJmOWY2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ZlM2Y3YThjZGZmMjkwM2Y1OWQ2OTAxYzZkZjRkM2ZkZjQzYzRkNThkYmI0YjUyYzQ0YzQxYTlhZTIxZDdkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmIxMzQ4NmM1NGMwZjdiMGVjOGMxNzdjOWY0NzdhNmE3Y2YyYzJmZDBmNzU0MmViYmFjNmEzNzMwZGRjNDc2ZCJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L15-L16",
+          "version": "repo-lines-v1:sha256:6b036f3f0ca87cb65e8540d557227160a903cba9a14192e1935f0b4ce9e27104:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI1ZDhhMWIzMDc1MmU3Mjk3NjJlYjhlOTE5NTdmMzc0Mjg1OTE5ZDQ1MTE2NmVlNDU1ZWFkNTNkOTRiYWY0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYyZjFkODVjZDVmY2JlYzM1ZTMzYWIzYWRlODMyMjk3OGYyNGZkNGYzYzg5M2VmMjVkZDQxOThmZDcxNjgyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U1ODJkMTgwMTNlNWU1YTQxZGVmYjU4MzUyMmFjM2QwMWEwN2FmZTcwMWQwNTMzOGY4MmMyYzI3N2ZiY2UyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNjMjI5MmM5YTA0MTgxYmM2YmM0M2M2NGIyZjBmZDdjZjkzMjBlMDQxZWU5MmFiZjQ3NzIxZTgyNjUzODIxNiJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L159-L169",
+          "version": "repo-lines-v1:sha256:89814b09cd3dd0def33dd8df8657704e9dadfe255cedfe011f4474dfd1bbea87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiODY3NjdmNTM2ZDM0M2RmMzFjN2Y3NGQ1NDEwMzc2YjMxMTc5Y2M1YTJjNDQ2NjdjZDA1NmI3MmFiNDczZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMmM3Yzk2NzhjNGQ3OTdhYzM0MjE2YzNkNDAyMWZmM2QwMTBiNmFhNDhmZTI2MjM4OTdhNmNlZGFhNTM1ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNDZhYmIxZTYxMjdhY2NjMDNhODI4MzBlODlkMjJkYmRjMDYxNWUzMWFmNzA4YWNjZjU4MTA1ZjlkZGIwMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTFkYmRmYzA0MDJjZDRiYTYwZmFiMWJlMzI0NWRmZWM1NTljNWQ3YWZjN2UyMWI4N2U3OTVhNzNkMDVlNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72e6fcd5e2ad47cb8dc43be978ad6e6f",
+      "statement": "The log line is built with jq -n -c and --arg for each value, so quotes and other special characters in commands or paths are JSON-escaped and each entry stays on one line.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L162-L169",
+          "version": "repo-lines-v1:sha256:bbeeaa82217d5698e9b115ebe9d81bc4ecf72870a08fa94cc76fab0a66dda58d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNjZGFlMjgzZjUxODQxYmQ2YjBjYTc4NWM3MGI0MzhmMmMzMDNhMzJiYmE3NTc3YTZhNWI4NTgzZGJkZmI2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAyYzdjOTY3OGM0ZDc5N2FjMzQyMTZjM2Q0MDIxZmYzZDAxMGI2YWE0OGZlMjYyMzg5N2E2Y2VkYWE1MzVkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRlYTIzZmI0ZDcwNGVmMDcyOGRhNGE2YjZjN2IzYzllYmViZDk1ZjFhYjllMTBkZTA0ZjY5MWUwNjIzMDcyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg5MWRiZGZjMDQwMmNkNGJhNjBmYWIxYmUzMjQ1ZGZlYzU1OWM1ZDdhZmM3ZTIxYjg3ZTc5NWE3M2QwNWU1ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4dc6006338a49f8b702207244f23717",
+      "statement": "The input value is truncated to 500 characters with the substring expansion ${TOOL_INPUT:0:500} after Bash whitespace trimming, while the reason value is not truncated.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L159-L161",
+          "version": "repo-lines-v1:sha256:bdea23fb4d704ef0728da4a6b6c7b3c9ebebd95f1ab9e10de04f691e06230721:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI4Njc2N2Y1MzZkMzQzZGYzMWM3Zjc0ZDU0MTAzNzZiMzExNzljYzVhMmM0NDY2N2NkMDU2YjcyYWI0NzNmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzliMzAzN2RmMTllZGI0N2VlOTYzOGIxM2RkZDBjNGI1MmZjMWQ4MzRkMWNjY2YxOGU1MDE3YzljODg5OTM1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmM0NmFiYjFlNjEyN2FjY2MwM2E4MjgzMGU4OWQyMmRiZGMwNjE1ZTMxYWY3MDhhY2NmNTgxMDVmOWRkYjAyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjliNWE1MjM3YjcxOGYwOWViYTdmZTNhNDE0NzBmNWNjMWJkNWI5NTQzYzMyMDMxZmRjNjRhNzk3YmRhZDQ3YSJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L26-L28",
+          "version": "repo-lines-v1:sha256:8d780caebab2493178712c13508d64156d8f9f5daf2bcd7b64769b62406e3467:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY1MDhkYTNkZTIzZWJkYTYxYTQ4NTdiMGFjOTk2NTU3NmY5YmZhMGMxNjAzN2E5ZTNmNzhlNTU4ZDg5OGZkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQyNTA5YTgwYjM5MzMwNGEyMzg2ODYzNzBkOWU4ODZkZDdmMGU5MTI3MjgzMGYzYjY2NTU4ZjZmZmVkOTlkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU5Njc4Y2VjNzhkN2UwNWNlZTZmMmE2Y2I2MjczM2VjYjE1ZWUxOWNmOThhMGQyZmJmN2FhZDM3NTgwZGU5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM4NWIwNzgyYjE3ZWY2NjQ4NTllZTFiY2ZkMDcxMDZmMTc0M2FkYjY0Y2Q4ZDZiOTMyNDM5MmE5N2NlNDI2NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec407e377b6043bf9b6ed28830700d0b",
+      "statement": "The log append runs after the allow JSON has been printed to stdout, and its redirection is written as >> LOG_FILE 2>/dev/null || true, so write failures are suppressed and cannot change the approval output or exit status.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L157-L169",
+          "version": "repo-lines-v1:sha256:e7fdb5540884cbf3eb15eac419aab462b204629315e83786ffcf24c0d2e87e28:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZWRmMGJmY2RhZTNiNWYxZTliYzM4N2QzMmJiN2JkMTkwYTg2MDM5ODQxNTVkYjQ3ZGEyNTQ0OWQ1NDFlMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMmM3Yzk2NzhjNGQ3OTdhYzM0MjE2YzNkNDAyMWZmM2QwMTBiNmFhNDhmZTI2MjM4OTdhNmNlZGFhNTM1ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNWRlZWQ3MDY5YzNhM2U4ZjFkMThiNzhjMWFkM2U1NTNkZjM4YzM0ZWJjMDlkMjAwZDhmOTE0MjIwZTgwMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTFkYmRmYzA0MDJjZDRiYTYwZmFiMWJlMzI0NWRmZWM1NTljNWQ3YWZjN2UyMWI4N2U3OTVhNzNkMDVlNWYifQ"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L6-L6",
+          "version": "repo-lines-v1:sha256:ed2027d1e534904dad37db105a4ecff0a1d765812cb35651be141d02a542ef63:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQyMDI3ZDFlNTM0OTA0ZGFkMzdkYjEwNWE0ZWNmZjBhMWQ3NjU4MTJjYjM1NjUxYmUxNDFkMDJhNTQyZWY2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQyMDI3ZDFlNTM0OTA0ZGFkMzdkYjEwNWE0ZWNmZjBhMWQ3NjU4MTJjYjM1NjUxYmUxNDFkMDJhNTQyZWY2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTk3YWM5MTdjNjcyYzhmNzEyNjNjZTMwM2M4NGIyYTUzMjk0N2NhOWMzOTIzZWFkNmVmMzI5ZDM5ZWI4M2U3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQwM2E5NzUwZjY4NWQ4NTdhOTQ1N2RiMDk1NDkyYTRlMDU3ZTViM2Q2MWJhY2QxNWRmYWZkNWZhNTBiMGUwZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a07a99c3f63418d943faca0df61c844",
+      "statement": "Logging is best-effort: a failed append is not retried or reported elsewhere, so an approval whose append failed leaves no log line, and the script adds no locking around concurrent appends.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L159-L169",
+          "version": "repo-lines-v1:sha256:89814b09cd3dd0def33dd8df8657704e9dadfe255cedfe011f4474dfd1bbea87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiODY3NjdmNTM2ZDM0M2RmMzFjN2Y3NGQ1NDEwMzc2YjMxMTc5Y2M1YTJjNDQ2NjdjZDA1NmI3MmFiNDczZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMmM3Yzk2NzhjNGQ3OTdhYzM0MjE2YzNkNDAyMWZmM2QwMTBiNmFhNDhmZTI2MjM4OTdhNmNlZGFhNTM1ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNDZhYmIxZTYxMjdhY2NjMDNhODI4MzBlODlkMjJkYmRjMDYxNWUzMWFmNzA4YWNjZjU4MTA1ZjlkZGIwMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTFkYmRmYzA0MDJjZDRiYTYwZmFiMWJlMzI0NWRmZWM1NTljNWQ3YWZjN2UyMWI4N2U3OTVhNzNkMDVlNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f994d283f0a245a6a762f79b95e856e0",
+      "statement": "A missing jq or an unparseable tool name exits the hook before the log step, making it a dependency or input failure rather than a logging failure, and no approval is logged for it.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L147-L149",
+          "version": "repo-lines-v1:sha256:1f11cba6fc4f9ba4a086dfff0951fc4b8779f7f58cff048fc1e92c3695e68f05:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U2MzgwNjUxOGRiZjNmZTVlNzYxZWQyN2ZhYmM2NzMzMzc5YzFlODFjNWRmODA5ZmM5ZWUyMDUwYzgzMWVkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNhOGIwYTMyNWFmZDNmMDU4NTIyZTZhZDg3YzgwZTRhYjFhYjdiYmYwMDk3MzFkY2U4NjdlMDE5NzA2ODdmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmIxMzQ4NmM1NGMwZjdiMGVjOGMxNzdjOWY0NzdhNmE3Y2YyYzJmZDBmNzU0MmViYmFjNmEzNzMwZGRjNDc2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMwNDU1OGQ4YzMzZThjYWNlNTQxMDAwM2EwZjMxMTdkODQyMmE3ZDBhOWQ2OGFkZDY0OTBmMGM4ZWVkMWNhZiJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L14-L19",
+          "version": "repo-lines-v1:sha256:d4a15c858e994912d57dee72c9ac5a820cc7a8dedbc06bc53423f01d9f59f15c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRjNWIwNTFkODZlNDRlM2ZkNjllMTg0YjA0MWNmZmVhYjVlOTkzYzM2NGNjNGM3YmE2ZjMwMGY1ZjZkNjVkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyOGIyZDgxOWFjMWRhMDMwYTQ0MjM3MjJlYzNiM2ViODg4NzJmYmJiNTc3MTBlMjBmMzM1NTcyOGFkY2E2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWY1MjNmMzI0ZTUwNWNiZWMzZDQ2ZjNhZTA4ZjQ5NmIyMTNiZDc5ZWQwZTVlZWNiMjZmYjhjOTI2OTk3NjFkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjkzYjY5NzViOGY0NzU0ZDhkYjcxOGRhYTk1YTI2ZTMzYjM3YjhjNWI4ZDE4MWYxZGJmMmE4ZWEyYWIxNDFmNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3337e67298cb4ba0b54882b32dd79c26",
+      "statement": "The hook itself never rotates, truncates, or size-limits permissions.log; retention is an operator task, and the README's optional SessionStart snippet prunes entries by keeping lines whose ts string is greater than or equal to a seven-day-ago date string in %Y-%m-%d form.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L73-L87",
+          "version": "repo-lines-v1:sha256:172f83afd0f84cd2e02cb0b1743ec421ed86d70f34e945242aba0ae9ccebc334:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNjg2YTY2NjA0ZDEyNDYyZTJmOWIwOTE1ZjEzZjM0ZTFiMjI0YTc3YmIwODI2M2E3NzAzNTgxM2Y3NGIxOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MDkxOGFjNjQzMDcwNDAzMDA0MzI3OGFiYjE2NzAwMWM2ODM0M2ZjNWEzYWRmN2Y4MmI2MTY5NTI5Yjg0YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlZGFiN2Y5MzY4MjE4NTJkMjIwNjYzZjE1NzAxMjJjYjhiNDQ3MTI4OTM2OWY2OWI3MDYyNDViMTQ4OTMyMzEifQ"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L159-L169",
+          "version": "repo-lines-v1:sha256:89814b09cd3dd0def33dd8df8657704e9dadfe255cedfe011f4474dfd1bbea87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiODY3NjdmNTM2ZDM0M2RmMzFjN2Y3NGQ1NDEwMzc2YjMxMTc5Y2M1YTJjNDQ2NjdjZDA1NmI3MmFiNDczZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMmM3Yzk2NzhjNGQ3OTdhYzM0MjE2YzNkNDAyMWZmM2QwMTBiNmFhNDhmZTI2MjM4OTdhNmNlZGFhNTM1ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNDZhYmIxZTYxMjdhY2NjMDNhODI4MzBlODlkMjJkYmRjMDYxNWUzMWFmNzA4YWNjZjU4MTA1ZjlkZGIwMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTFkYmRmYzA0MDJjZDRiYTYwZmFiMWJlMzI0NWRmZWM1NTljNWQ3YWZjN2UyMWI4N2U3OTVhNzNkMDVlNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_131bab20e2bd4e33ac28a454d4335915",
+      "statement": "The test suite's log verification (TEST-008) runs one approved Bash command with CLAUDE_PERMISSIONS_LOG set to a temp file and checks only that the file parses as JSON and that the tool and input fields match; it does not verify ts, reason, decision, truncation, or suppression of prompted requests.",
+      "evidence": [
+        {
+          "resource": "repo://test-auto-approve.sh#L367-L389",
+          "version": "repo-lines-v1:sha256:46d71ceb1862053a5b49c0b51a88e452afd33b6aee10de47797c6aa87f589e9c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3YjllYzdkNGRiMTQ5ODdlNzIxOGM5NzYxY2EyNDQyM2VlMTc2YjMyNTQ0Njk5ZmFhMDc5NzFlNjRkZjZhMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwZDBhN2RlMTYwYjIxN2RjY2YyYmI1MDhkMGE0MTljY2IyYTYwODBmNDE0Y2JjMTFmNTI2MDVlNDMzNzNlMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNTcwYzlhYTU0YTNlNzY5OTVkMzZmNTEwMWZlN2Q4MGVlMDIxMjQwNWYwNjk5OTEyY2EwNzk3NmU3YzZkYjEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:10:21.655Z"
+  }
+}

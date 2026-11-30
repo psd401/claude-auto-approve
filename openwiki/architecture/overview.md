@@ -1,48 +1,66 @@
 ---
 type: Architecture Overview
-title: claude-auto-approve Architecture Overview
-description: System-level view of the claude-auto-approve PermissionRequest hook for Claude Code, its components (hook script, settings.json rules, audit log, test harness, OpenWiki, security scan, and Claude review workflows), their relationships, and the repository layout.
-tags: [architecture, overview, claude-code, permission-hook, bash]
-timestamp: 2026-10-22T05:29:06Z
+title: Architecture Overview
+description: System-level map of the claude-auto-approve PermissionRequest hook, its runtime components (hook script, settings.json rule source, permissions.log audit trail, test harness) and the four GitHub Actions callers that surround the repository, with the runtime request sequence.
+tags: [architecture, overview, claude-code, permission-hook, bash, github-actions]
 openwiki:
   roles: [architecture, repository]
   change_kinds: [architecture-overview]
-  source_paths: [auto-approve-safe.sh, test-auto-approve.sh, README.md, LICENSE, .github/workflows/openwiki-update.yml, .github/workflows/security-scan.yml, .github/workflows/claude-review.yml, .github/dependabot.yml]
+  source_paths: [auto-approve-safe.sh, test-auto-approve.sh, README.md, LICENSE, .github/workflows/openwiki-update.yml, .github/workflows/security-scan.yml, .github/workflows/claude-review.yml, .github/workflows/dependabot-auto-merge.yml, .github/dependabot.yml]
   symbols: [auto-approve-safe.sh, test-auto-approve.sh]
   test_paths: [test-auto-approve.sh]
   invariants:
     - The repository ships one runtime artifact: a bash script invoked per permission request.
     - Rules live in the user's settings.json, not in this repository.
   validation_commands: ["./test-auto-approve.sh"]
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-30T08:10:21.655Z
+sources:
+  - id: openwiki-source-79b37831c9c81206da1d88ec
+    resource: repo://.github/dependabot.yml
+  - id: openwiki-source-a2f4abc06f837a45024baadd
+    resource: repo://.github/workflows/claude-review.yml
+  - id: openwiki-source-0767dcdcf3570ba72e794f9b
+    resource: repo://.github/workflows/dependabot-auto-merge.yml
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
+  - id: openwiki-source-2ec11422580d5c42b11b6396
+    resource: repo://.github/workflows/security-scan.yml
+  - id: openwiki-source-4ebded89f06232d9c55cab35
+    resource: repo://auto-approve-safe.sh
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+  - id: openwiki-source-986bc1e45e74e27804a1c65e
+    resource: repo://test-auto-approve.sh
+generated: { by: "openwiki/0.7.2", at: "2026-11-30T08:10:21.655Z" }
 ---
 
 # Architecture Overview
 
-`claude-auto-approve` is a single-purpose tool: a Claude Code `PermissionRequest` hook. It auto-approves permission prompts that the user's own rules do not block, so subagents and long workflows are not stuck on false-positive heuristics. The repository is small: one runtime script, one test script, a README, a license, and three GitHub Actions callers (OpenWiki refresh, security scan, and Claude review).
+`claude-auto-approve` is a single-purpose tool: a Claude Code `PermissionRequest` hook. It auto-approves permission prompts that the user's own deny and ask rules do not block, so subagents and long workflows are not stuck on false-positive heuristics. The repository is small: one runtime script, one test script, a README, a license, and four GitHub Actions callers in `.github/`. Only the script runs on a user's machine. The callers run in GitHub Actions and maintain the repository.
 
 ## When to consult this page
 
 Start here to understand how the pieces connect, then go to the page for the component you are changing. Use [Quickstart](../quickstart.md) to route a specific task.
 
-## Components
+## Runtime components
+
+These parts take part in every permission decision on a user's machine.
 
 | Component | Role | Detailed page |
 |---|---|---|
-| `auto-approve-safe.sh` | The hook. Reads a request on stdin and prints an allow decision or nothing. | [Hook decision flow](hook-decision-flow.md) |
-| Deny and ask rules in `settings.json` | Owned by the user. The sole source of what is blocked. | [Rule matching](../domain/rule-matching.md) |
-| `permissions.log` | JSONL audit trail of each approval. | [Audit log](../domain/audit-log.md) |
-| `test-auto-approve.sh` | End-to-end harness that runs the hook with mock JSON and checks stdout. | [Test suite](../testing/test-suite.md) |
-| README installation steps | The only install mechanism; there is no package. | [Installation and configuration](../operations/installation-and-configuration.md) |
-| `.github/workflows/openwiki-update.yml` | Refreshes this wiki through an external reusable workflow. | [Wiki maintenance](../operations/wiki-maintenance.md) |
-| `.github/workflows/security-scan.yml` | Runs the org security scan through an external reusable workflow. | [Security scan workflow](../operations/security-scan-workflow.md) |
-| `.github/workflows/claude-review.yml` | Requests an advisory Claude review on pull requests through an external reusable workflow. | [Claude review workflow](../operations/claude-review-workflow.md) |
-| `.github/dependabot.yml` | Weekly Dependabot updates for the SHA-pinned `uses:` references in the three callers. | [GitHub Actions pinning and Dependabot](../operations/action-pinning-and-dependabot.md) |
+| `auto-approve-safe.sh` | The hook. Reads one request JSON on stdin and prints either an allow decision or nothing. | [Hook decision flow](hook-decision-flow.md) |
+| Deny and ask rules in `settings.json` | Owned by the user. The sole source of what is blocked. The hook reads them on every invocation. | [Rule matching](../domain/rule-matching.md) |
+| `permissions.log` | JSONL audit trail. Each auto-approval appends one entry. | [Audit log](../domain/audit-log.md) |
+| `test-auto-approve.sh` | Development harness. Runs the hook with mock JSON and checks stdout and the log file. It is not part of the installed runtime. | [Test suite](../testing/test-suite.md) |
+| README installation steps | The only install mechanism: copy the script and register the hook in `settings.json`. There is no package. | [Installation and configuration](../operations/installation-and-configuration.md) |
 
 The history that explains the current guards is in [Design history](design-history.md).
 
 ## Runtime relationship
 
-Claude Code invokes the hook for each `PermissionRequest`. The hook reads the rules at that moment, so edits to `settings.json` apply without restarting anything. Only an approval produces a log entry.
+Claude Code invokes the hook for each `PermissionRequest`. The hook has no state of its own. It resolves the settings and log paths from `CLAUDE_SETTINGS` and `CLAUDE_PERMISSIONS_LOG`, falling back to `~/.claude/settings.json` and `~/.claude/permissions.log`. It reads the rules at that moment, so edits to `settings.json` apply to the next request without restarting anything. Only an approval produces a log entry.
 
 ```mermaid
 sequenceDiagram
@@ -51,35 +69,63 @@ sequenceDiagram
   participant Settings as settings.json
   participant Log as permissions.log
   CC->>Hook: PermissionRequest JSON on stdin
-  Hook->>Settings: Read deny and ask rules
-  alt a rule matches or any error occurs
-    Hook-->>CC: No output, normal prompt shown
-  else no rule matches
-    Hook-->>CC: Allow decision JSON
-    Hook->>Log: Append JSONL audit entry
+  alt Input unusable or tool excluded
+    Hook-->>CC: No output, normal prompt
+  else Input usable
+    Hook->>Settings: Read and validate settings
+    alt Settings missing or invalid JSON
+      Hook-->>CC: No output, normal prompt
+    else Settings valid
+      Hook->>Settings: Read deny and ask rules
+      alt A deny or ask rule matches
+        Hook-->>CC: No output, normal prompt
+      else No rule matches
+        Hook-->>CC: Allow decision JSON
+        Hook->>Log: Append JSONL audit entry
+      end
+    end
   end
 ```
 
-Caption: the request/response path between Claude Code, the hook, the rule source, and the audit log.
+Caption: the request and response path between Claude Code, the hook script, the settings.json rule source, and the permissions.log audit file, following the early exits in `auto-approve-safe.sh`.
+
+The diagram shows the two outcomes that matter to a reader. Any early exit, a rule match, or a runtime error produces no stdout, so Claude Code shows the normal prompt. The script sets `trap 'exit 0' ERR` after `set -euo pipefail`, so an unexpected failure also ends silently. The allow JSON is printed before the log append. A failed append is ignored, so the approval still stands without a log line.
 
 ## Key constraints
 
 - The hook is stateless. Each invocation reads its input and settings afresh; nothing is cached between requests.
 - The hook can only withhold approval. It never emits a deny, so enforcement of user rules is always the normal prompt.
+- A missing or unparseable settings file falls back to the prompt rather than approving with empty rule sets.
 - Runtime dependencies are `jq` and bash 4+, both listed in [Installation and configuration](../operations/installation-and-configuration.md).
+
+## CI callers around the repository
+
+The four workflows in `.github/workflows/` are not part of the hook. They do not run when a user uses the hook. They are callers that delegate to reusable workflows in the external `PSD401/.github` repository. Those reusable workflows are external and unvendored: their code is not in this repository, and this repository pins each one to a commit SHA with a version comment. Changes to that behavior happen outside this repository.
+
+| Caller | Trigger and scope | Reusable workflow (external) | Detailed page |
+|---|---|---|---|
+| `openwiki-update.yml` | Push to `main` excluding `openwiki/**`, weekly Monday schedule, manual dispatch. Grants `contents: write` and `pull-requests: write`. Shares one `openwiki` concurrency group with cancel-in-progress. | `reusable-openwiki.yml` at v1.21.0 | [Wiki maintenance](../operations/wiki-maintenance.md) |
+| `security-scan.yml` | Pull requests, push to `main`, weekly Monday schedule, manual dispatch. Read-only `contents`. | `reusable-security-scan.yml` at v1.21.0 | [Security scan workflow](../operations/security-scan-workflow.md) |
+| `claude-review.yml` | Pull request `opened`, `synchronize`, `ready_for_review`, `reopened`. Skipped for `dependabot[bot]`. Grants `id-token: write`. | `reusable-claude-review.yml` at v1.21.0 | [Claude review workflow](../operations/claude-review-workflow.md) |
+| `dependabot-auto-merge.yml` | Pull requests authored by `dependabot[bot]`. Enables squash auto-merge for patch updates to development dependencies and patch or minor bumps of the shared workflows. Other Dependabot PRs wait for a person. | `reusable-dependabot-auto-merge.yml` at v1.23.0 | [Action pinning and Dependabot](../operations/action-pinning-and-dependabot.md) |
+
+`.github/dependabot.yml` is not a workflow. It configures a weekly `github-actions` update check with a 7-day cooldown, so the SHA pins in the four callers are refreshed. The same page covers this file.
+
+Two callers pass repository secrets through to the reusable workflows: `openwiki-update.yml` passes `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY`, and `claude-review.yml` passes `BEDROCK_API_KEY`. Nothing in `.github/workflows/` runs `test-auto-approve.sh`, so the harness is a local validation step.
 
 ## Repository layout
 
 ```text
-auto-approve-safe.sh                    hook runtime (single file)
-test-auto-approve.sh                    test harness (66 cases)
-README.md                               user documentation: install, rules, log format
-LICENSE                                 MIT
-.github/workflows/openwiki-update.yml   wiki refresh caller
-.github/workflows/security-scan.yml     org security scan caller
-.github/workflows/claude-review.yml     org advisory Claude review caller
-.github/dependabot.yml                  weekly Dependabot updates for pinned Actions refs
-openwiki/                               this knowledge base (generated)
+auto-approve-safe.sh                         hook runtime (single file)
+test-auto-approve.sh                         test harness (66 checks)
+README.md                                    user documentation: install, rules, log format
+LICENSE                                      MIT
+.github/workflows/openwiki-update.yml        wiki refresh caller
+.github/workflows/security-scan.yml          org security scan caller
+.github/workflows/claude-review.yml          org advisory Claude review caller
+.github/workflows/dependabot-auto-merge.yml  Dependabot auto-merge caller
+.github/dependabot.yml                       weekly Dependabot updates for pinned Actions refs
+openwiki/                                    this knowledge base (generated)
 ```
 
 There is no build, package, or generated-code step. The only validation is the test harness and bash syntax checking.
@@ -88,5 +134,6 @@ There is no build, package, or generated-code step. The only validation is the t
 
 - [Hook decision flow](hook-decision-flow.md) is the first page to read for runtime changes.
 - [Design history](design-history.md) explains why the guards are ordered the way they are.
-ead for runtime changes.
-- [Design history](design-history.md) explains why the guards are ordered the way they are.
+- [Rule matching](../domain/rule-matching.md) covers how deny and ask patterns are evaluated.
+- [Audit log](../domain/audit-log.md) covers the `permissions.log` entry format.
+- [Test suite](../testing/test-suite.md) covers the harness cases.

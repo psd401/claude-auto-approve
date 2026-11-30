@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b46b7ef2cd43b71e9cc11ea527ea9774b80a327bdbfa044ca8b44de9be445d60",
+  "claims": [
+    {
+      "id": "claim_b48487c2c2894ea886c9c156df279148",
+      "statement": "The repository's only runtime artifact is auto-approve-safe.sh, a bash PermissionRequest hook that Claude Code runs once per permission request; the other files are a test harness, documentation, a license, and CI callers.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L3-L4",
+          "version": "repo-lines-v1:sha256:cb805ea604b456c6db797c91186b3061acbccac237efce2f02ffb116bed68412:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNjYzg5NDYzZDU4NWE3MTY2MDQ5ZDRlYWM1Y2I1NzFiYWJjZmFmZGM2NTBkY2U1MjAxMTliN2U3Y2ZkMGQxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWEzYzAwYzFkMTYwN2ZhOTBiODJlNzJmMmIwNmEwNTI5ZjMyNGZlNWU4OWMyMTE0YmEwOGZlZjYwOWY4OTMxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmViOTc0ODY4Y2Y2NjJlYzQxY2VlYWQyY2I2OTY5NGM0OWMwZWUzMzRiYjc2MTQ0MDg0MDE2MTc4OGM1ZWE3ZiJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L1-L5",
+          "version": "repo-lines-v1:sha256:fce098154b87ab15b075fd3d79c7f416c804fc39b3bd71a84fa52d736d36ef38:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5NWZjMDRhODBjOTUyZjQ5Y2U0MTg4NjI3YzUzYjBmYmU4YzQ0MDQxYjk1MmQ1OTJhY2QxZGU5OTg2MTQ2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmYzYzMzY2N2QwMzAwNzMxYmRkODQ0NzJkYzQyNGUxZjljNjQxNzVlYTJiYWRiNjY2NDcyZDkxYWViNGVmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFlZmVlYjI4MWMxZjVjYzU1YTM3ZWVjMmI3MjU5MDFlNDI4MjUyM2IwNDk5YWJkNDAxNjA1ZjliMTRiMTZjOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_28bbfd033da048bba6208f0e0cff3093",
+      "statement": "The hook is stateless: on every invocation it resolves the settings path from CLAUDE_SETTINGS (defaulting to ~/.claude/settings.json) and reads the deny and ask rules afresh, so settings.json edits apply without restarting Claude Code.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L38-L51",
+          "version": "repo-lines-v1:sha256:03a903cfa94f9db1a96738378af0b0c387e61ca193fac56ad4506b9e9bdb9760:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZDU1M2I1ZmEzOWE4Mzk5NzYwYjZlNjQ3ODZiYjU3OThjNmY1ZTE5YzI4YmIzNjVmZWRjZWE2MDE5YzdhNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MTNhOWQwOWVjZGUzMWI2YmVkOWM2MDU3NGYyNGIyM2M1MWU1MTQyN2ZiMDdmYzA5ZWU5MDdiNGExYmI1MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1OTBmZTk1OGNlZTg2MmNhNjE2Nzg5MjZkOWY0MWI5MDNmNTI3MWUxMGY0ZWQ3ZjY2MDhmNGI2ZGE2MzZkMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4YTZmNzMyN2JlY2Y1NGM2MDc3ZDdkZjVkNjI4NjA0NGM2NGEzMjUyY2U0M2I5ZjZjMjY5Y2FmNDBlODhlOGYifQ"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L8-L9",
+          "version": "repo-lines-v1:sha256:a17f498e7916b326efbdaa125613eec22a2010f968e186eadbb281cd7b92ba2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDljMTgwMTkwYzY1YzU5NTk4ZDliNjJjOTgzZTcwZGI2ZDliNGNkMmIwM2Q2NGFlNjA1ODBjODc2MzQwZjBhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYxZTkzYmZhZDcxN2VhZjJjMTVlZGFiY2U1NDUyMGZmZmQ0NjBiOGI5ODBmZjUxZWEzMGNmNmQxZDFjYWRlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGY3MTNlODBiMDFkOWJlMDZhODZkMzIzZTI3YTMwYTEyZGI2ZDA4ODNiMmNkMDliZjFhODU4M2ViM2EzMzljYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjIwZDNkNDA3YjBmYjE4NDMxMDIzYWNhNWNjNzMxMzk0YjBkZWUyYWQ3MmQ0MjliMTQ5YzFjNWI1ZjFjMzQ0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d127d1e09ec494e82d1c7b5f6781a3e",
+      "statement": "The hook's only decision output is a PermissionRequest allow JSON on stdout; it never prints a deny. Any blocking, early exit, or error results in empty stdout so Claude Code shows the normal prompt.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L151-L157",
+          "version": "repo-lines-v1:sha256:5620ea3b529e918389941eadc2b9b20a4206edf055585703bc32d91080b3bc26:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZkYWNjYzE1YjM3YmNiMjM3YjNmNzdmZWU4ZjRkN2Q3NGNlNmIzODMwMWMwMmVlM2FmNDY4YzAzMzAyMDNlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFlZGYwYmZjZGFlM2I1ZjFlOWJjMzg3ZDMyYmI3YmQxOTBhODYwMzk4NDE1NWRiNDdkYTI1NDQ5ZDU0MWUyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzgwNDc1Y2ZlNmM2ZTI2MjUxZGIxODliM2NjZTE0NWFkNmFmOWRmNzM4NTc4YTgyZGVmYjExY2RkZjRjZjMyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjAyMTNlMTY3ZGRmYTk4MDgxNjEzYmE1OWI0MmJhNDcxM2NiODljMjc4MjMzNjg2YzQyZGUyMDVkNWI0ZDcwNSJ9"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L18-L48",
+          "version": "repo-lines-v1:sha256:4abb62e3b9607f0f6ad99c4eda2204d0357c5a75630d9ea7e40e8f6a0201edc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjOGNhNmZkYzIwZGRlY2IzZTI5YmRhM2E5MDk2NTA2MGY0NTBhMTE5NTJjNmIwNWViNGJmOTIxODk1YzExZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5MTgyODU4OTIzMDE0ZDNlYWJlMjg3YTI4NzhjYTA5YzkxMTI3NTRlMWRmMTJlNTE5YTNlODYwNDEwNmNlZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNmQ5MWUwYzNkMDk5YjdjYWRkODkyMGExNGJmYzRhYTY3OTBmMmU1MmIyZDM3MzgyNTdhODljYTUyOGU5ZTkifQ"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L6-L6",
+          "version": "repo-lines-v1:sha256:ed2027d1e534904dad37db105a4ecff0a1d765812cb35651be141d02a542ef63:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQyMDI3ZDFlNTM0OTA0ZGFkMzdkYjEwNWE0ZWNmZjBhMWQ3NjU4MTJjYjM1NjUxYmUxNDFkMDJhNTQyZWY2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQyMDI3ZDFlNTM0OTA0ZGFkMzdkYjEwNWE0ZWNmZjBhMWQ3NjU4MTJjYjM1NjUxYmUxNDFkMDJhNTQyZWY2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTk3YWM5MTdjNjcyYzhmNzEyNjNjZTMwM2M4NGIyYTUzMjk0N2NhOWMzOTIzZWFkNmVmMzI5ZDM5ZWI4M2U3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQwM2E5NzUwZjY4NWQ4NTdhOTQ1N2RiMDk1NDkyYTRlMDU3ZTViM2Q2MWJhY2QxNWRmYWZkNWZhNTBiMGUwZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_19bad3ad1e434b2a984ca21c2e3c3faa",
+      "statement": "Only an approval writes to the audit log: after the allow JSON is printed, the hook appends one JSONL entry with ts, tool, input truncated to 500 characters, reason, and decision to CLAUDE_PERMISSIONS_LOG (defaulting to ~/.claude/permissions.log); a failed append is ignored and does not change the decision.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L159-L169",
+          "version": "repo-lines-v1:sha256:89814b09cd3dd0def33dd8df8657704e9dadfe255cedfe011f4474dfd1bbea87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiODY3NjdmNTM2ZDM0M2RmMzFjN2Y3NGQ1NDEwMzc2YjMxMTc5Y2M1YTJjNDQ2NjdjZDA1NmI3MmFiNDczZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMmM3Yzk2NzhjNGQ3OTdhYzM0MjE2YzNkNDAyMWZmM2QwMTBiNmFhNDhmZTI2MjM4OTdhNmNlZGFhNTM1ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNDZhYmIxZTYxMjdhY2NjMDNhODI4MzBlODlkMjJkYmRjMDYxNWUzMWFmNzA4YWNjZjU4MTA1ZjlkZGIwMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTFkYmRmYzA0MDJjZDRiYTYwZmFiMWJlMzI0NWRmZWM1NTljNWQ3YWZjN2UyMWI4N2U3OTVhNzNkMDVlNWYifQ"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L9-L9",
+          "version": "repo-lines-v1:sha256:b61e93bfad717eaf2c15edabce54520fffd460b8b980ff51ea30cf6d1d1cadef:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYxZTkzYmZhZDcxN2VhZjJjMTVlZGFiY2U1NDUyMGZmZmQ0NjBiOGI5ODBmZjUxZWEzMGNmNmQxZDFjYWRlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYxZTkzYmZhZDcxN2VhZjJjMTVlZGFiY2U1NDUyMGZmZmQ0NjBiOGI5ODBmZjUxZWEzMGNmNmQxZDFjYWRlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjFlZmVlYjI4MWMxZjVjYzU1YTM3ZWVjMmI3MjU5MDFlNDI4MjUyM2IwNDk5YWJkNDAxNjA1ZjliMTRiMTZjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjIwZDNkNDA3YjBmYjE4NDMxMDIzYWNhNWNjNzMxMzk0YjBkZWUyYWQ3MmQ0MjliMTQ5YzFjNWI1ZjFjMzQ0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f055f3af52754f9f8a814360bc3426fe",
+      "statement": "A deny or ask rule match is evaluated before approval: deny and ask rules are merged into one block list, Read, Write and Edit rules cross-apply to one another, and a pattern rule whose tool input cannot be extracted blocks conservatively.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L110-L149",
+          "version": "repo-lines-v1:sha256:51cd3d2dd22b3baabbd610cfd99a322e4dde11cd36eee5cb2e259e4ceaac7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjQ0OTExYThjMzU1OGQ3YmJlM2Q2NjJhYjhmMDNmNWExYjQwOGJlMTIxNjg4ZmE5MDJiMDAwOTY5NDU0YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmOTlhOWQwNmIzNzQwOWYzOGNhZTM5MjU1NzkyODMzYzRhYjg4NGIxY2E0N2Q3ZjRkMGI1NjM3YTEyMjc3NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMzJkN2E4OTFmNmU2YjMyZmJhODNiZjJkNzk0ZTQ3OWU1OWZmZTQ0YTY5OTFiODA4MDVhYTM5ZjZkMmJlMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0MzE5NTQ5ODdiMTY2YTgyYmExNzIzZGIzODEzMjNlNmYzYzZjYWRlZjgzMTU1MGFlM2FiZjk2MDhiYTY2NTUifQ"
+        },
+        {
+          "resource": "repo://auto-approve-safe.sh#L53-L54",
+          "version": "repo-lines-v1:sha256:e807d7d08bddf7bcad86355e9ead1c9aa02959ce4286aaec924ba98ffee325a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzI4MDRlYjBmZTJiOGQwMzFjMjFkYTc5ZDU3NGEwZTA4NDc0MGYxNTljNjQ0NWQ5OTcxOGM4NTQxNzdiMDY3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjEzN2E2Zjg0ODQ1NDU1YTI5ZmQxYmIxODI0OWRjMDkxYjAxYzRhNTk5MWQ0OGIzZDhkZDhmMTBlZTJiY2UyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzMwMjg2OGM4YzgyODE1ODYyNDFiOGJhMTk4MzA2ODg2MjBhZmZlMmM5MzUwNzNmMTlhYzRjMDFlYTQ2Y2YwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZhM2ZmNDc2OWNhNGYyNjZlMGMxZDNiYmU1ODY5OGFiMTUyM2I0NjE4MGMzMjA4Zjg4MWFhNGUxOTQ1ZGIwNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7bf4a571c1d471fbf24c00eb4746c15",
+      "statement": "AskUserQuestion is never auto-approved, and this check runs before any settings file is read.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L21-L22",
+          "version": "repo-lines-v1:sha256:dc6e73703c40574b9b2c3408bd236ba14e8e6a96aa07621c1372a67a831a6b4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhiYWUwOTUzNDNmMDk0ZWRmZTFhYzEwM2FjYWEyYjdhZDJjYzUwYTVhMzQwYTQ2NmMyZmM0ZWQyNTY0OWRkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIzNWYwOWEzNGU4Zjg3MWVkMjQzZTc5OGZlMzM3YzQ5YjY0ZTYwOGYzZWI3Nzc1ZTQ0MmY1NDg4NmE1YjczYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZmZTJkODllYjE2Yzk2NzRkNWZlYTNkZTM1NjEwZmE5ZDU0YzY0MzY4ZTRiMDE3OWVjZDE2NDk2N2I2NjQzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU5Njc4Y2VjNzhkN2UwNWNlZTZmMmE2Y2I2MjczM2VjYjE1ZWUxOWNmOThhMGQyZmJmN2FhZDM3NTgwZGU5NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_997ffb6dc8904905bbb03970a93bdba6",
+      "statement": "The hook fails closed to the prompt: a missing settings file or a settings file that jq cannot parse exits silently, so a malformed settings.json cannot produce an empty rule set that approves everything.",
+      "evidence": [
+        {
+          "resource": "repo://auto-approve-safe.sh#L38-L48",
+          "version": "repo-lines-v1:sha256:83bfe985658d7d16366a596da78476d9e9869f5e153aaa03767d5512ce3b7ca2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZDU1M2I1ZmEzOWE4Mzk5NzYwYjZlNjQ3ODZiYjU3OThjNmY1ZTE5YzI4YmIzNjVmZWRjZWE2MDE5YzdhNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1OTBmZTk1OGNlZTg2MmNhNjE2Nzg5MjZkOWY0MWI5MDNmNTI3MWUxMGY0ZWQ3ZjY2MDhmNGI2ZGE2MzZkMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNmQ5MWUwYzNkMDk5YjdjYWRkODkyMGExNGJmYzRhYTY3OTBmMmU1MmIyZDM3MzgyNTdhODljYTUyOGU5ZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0df8b9f1c72a461c9fda1b8cac324063",
+      "statement": "The runtime depends on jq for JSON parsing and bash 4 or later for [[ =~ ]] matching; installation is a manual copy of the script plus a settings.json hook entry, with no package.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L145-L149",
+          "version": "repo-lines-v1:sha256:90154da4db680826aa26e2b90d34c1dc5355498cc69fd8c311bf4b5eec98e743:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg0MTZmMTg2M2NlNTI5MGYwZjQxZmE1MzNmYjllMTBmZWY1ZDQwNWMxMzAwYzAzZTI3NmEwYTg5NDM4MmI2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNhOGIwYTMyNWFmZDNmMDU4NTIyZTZhZDg3YzgwZTRhYjFhYjdiYmYwMDk3MzFkY2U4NjdlMDE5NzA2ODdmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmRkNzJjYjU3MzdkOGYwYTY0Y2JhZjAzODg4MDIwYjhmZGQ2ODUzZjRiMDg0MDJhMjJjY2U0ZWYxZTNkZGUwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMwNDU1OGQ4YzMzZThjYWNlNTQxMDAwM2EwZjMxMTdkODQyMmE3ZDBhOWQ2OGFkZDY0OTBmMGM4ZWVkMWNhZiJ9"
+        },
+        {
+          "resource": "repo://README.md#L34-L59",
+          "version": "repo-lines-v1:sha256:83e9a8e4670974f8b6b5ed827d4c1b6ade7e9a93ad9d570f917e00bc5761b4f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMmZkZGNmMjFiZGQ2ZTk0NTkwOWMwYzdlOTQxYjI3OWY2NjMxNWU1MjMxMTIyNjMwMGYwMWNmNjYxNTZhZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMjdiMzZlMjA2YWEyN2MxZWM0ZTA4YWQzZTYwN2IyNmNjZmZjMGRmMzlkNTljOWMyZTkxNzM5NDM4MzVjOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YzI2ODNjMzhjZDIxOTc2ZTc4OGRkM2Q4M2M1NWM1NTA4NzE0M2RiOTk1MjFkN2IxZjU1MTgyODBiNjU4M2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5819fd4b9244553b3977e844d819b18",
+      "statement": "test-auto-approve.sh is a local validation harness that feeds mock PermissionRequest JSON to the hook and checks stdout and the log file; it reports 66 checks (65 assert calls plus one log-file check).",
+      "evidence": [
+        {
+          "resource": "repo://test-auto-approve.sh#L1-L9",
+          "version": "repo-lines-v1:sha256:6b67c66aaf528011cbf071a7fc2a8098f8793fa3318e146abe8880deb18262a5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5NWZjMDRhODBjOTUyZjQ5Y2U0MTg4NjI3YzUzYjBmYmU4YzQ0MDQxYjk1MmQ1OTJhY2QxZGU5OTg2MTQ2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTI2NmI5ODBiY2YzZmFkMmVhMmQ0MDE0M2M0YmMwODI5NDRkOTUxODYxMGQ3NmRlYjExYzY2MzE3NjVhMDVjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzEyNWRhZGQ5YWJmYTk5YjI0MTZiOGU3MGI0ZGUwYWZkYWQyZDk5MTczNzdjZjI4MTc5MDdmMWJhN2Q0ZWRlZiJ9"
+        },
+        {
+          "resource": "repo://test-auto-approve.sh#L366-L393",
+          "version": "repo-lines-v1:sha256:5e2ee924c7b02899b3489ef0731978a8cf1e572990db777a388211836f420b04:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZDRhYmIwOTc0ZjkwMmU4ODZiZWIzNjljODg3NjBiZDBmZjcyZTY4N2Y3OGY1NzQ5NDI4YTNiMjQ0ZDk1NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMDE2Yjg3NWUyMDg4NWNiOGUyZjNiYzRjNGM0ODIxZDBhMmFjZTE3OWUzMzgyYzVjN2QwODQ2MWQ2ODExODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1MGZmMDA2ODEzNGEzMTBiYWE3ODUxZGRmOWUwMWY1YjNlOTJjZmJiZWExZGE3OWExNTg1YTdhZjQzZGI1MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf5aee9b064a43e58c60cc25a8833a7b",
+      "statement": "No workflow under .github/workflows runs the test harness, so ./test-auto-approve.sh is only a local validation step in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml",
+          "version": "repo-file-v1:sha256:5da26cc5b89f8d114870aec1a54455bd7e52b08a31782e5fa9572aba8caa0d46"
+        },
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
+          "version": "repo-file-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:f93bc6a9aae6f175114266d533f4e37d82235c49a517f911548504a8d886a94b"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml",
+          "version": "repo-file-v1:sha256:e79363f189e8b502f428059cf592fb3b3dfabc95d6faca9047bd0b22ada647ff"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c4c1da9a2294beaa90f4921d8012de3",
+      "statement": "The four GitHub Actions workflows are callers only: each delegates to a reusable workflow in the external PSD401/.github repository pinned to a commit SHA, and those reusable workflows are not vendored in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L15-L15",
+          "version": "repo-lines-v1:sha256:c51340e65d139a3396ed03bd981142b85794be6334291e7059ba2b0881b16bdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUxMzQwZTY1ZDEzOWEzMzk2ZWQwM2JkOTgxMTQyYjg1Nzk0YmU2MzM0MjkxZTcwNTliYTJiMDg4MWIxNmJkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUxMzQwZTY1ZDEzOWEzMzk2ZWQwM2JkOTgxMTQyYjg1Nzk0YmU2MzM0MjkxZTcwNTliYTJiMDg4MWIxNmJkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JhNzViZGQyZDY0NzNjNDg4YTkyYzhhMWU1M2JmMTA3MjcxOGY0YTk4NTZmYzdjMzE3N2NhMjVlYzk4NzBjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBjYzU0ZTVkNmFkZmMyOTVmODk1MTM2OGExMDYzNmZjNmM3MmNhYzdjZWEyYmY1ZjdhMWVhNmZkN2EzMjUyNCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L15-L15",
+          "version": "repo-lines-v1:sha256:74413bec48c9cbd449211facbf7b340fd64f50dc331c49f92f2786bcb07d8fc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ0MTNiZWM0OGM5Y2JkNDQ5MjExZmFjYmY3YjM0MGZkNjRmNTBkYzMzMWM0OWY5MmYyNzg2YmNiMDdkOGZjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ0MTNiZWM0OGM5Y2JkNDQ5MjExZmFjYmY3YjM0MGZkNjRmNTBkYzMzMWM0OWY5MmYyNzg2YmNiMDdkOGZjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM1MTBkY2I5ZWJjMjNiZWUwZjZhNTNiYmY1ZDdkZGY4MTc4MWMyMGRjN2RhZjAwMDUwYmI1ZTk0N2Q5OWZjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGYxODVlZjQ0NmI0MzdhNjkyYzA3ZmU2ZDNmOTkxOGJiNjZkZjMwZjM0ZmVlMDc4Mjg5ZTcyYTE0MDMwYTYwYSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L22-L22",
+          "version": "repo-lines-v1:sha256:8a9b56e11e2fa622bd991e489060c6fbef4260f38c8f5544d454fcb522700dfe:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE5YjU2ZTExZTJmYTYyMmJkOTkxZTQ4OTA2MGM2ZmJlZjQyNjBmMzhjOGY1NTQ0ZDQ1NGZjYjUyMjcwMGRmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE5YjU2ZTExZTJmYTYyMmJkOTkxZTQ4OTA2MGM2ZmJlZjQyNjBmMzhjOGY1NTQ0ZDQ1NGZjYjUyMjcwMGRmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiMTY4MjJlYmMyMWUxYmE5ZWFhZDQyYjcwZmQyNmZmMDMyZjU0NDJmODE5ZDFiOGZiMjk1YWUzYjIzMTQwYSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L16-L16",
+          "version": "repo-lines-v1:sha256:f22e5b79b2a5e2105ba75d6d9fceec0e4079fa7e9fce972ab3c314e1d550cb5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjIyZTViNzliMmE1ZTIxMDViYTc1ZDZkOWZjZWVjMGU0MDc5ZmE3ZTlmY2U5NzJhYjNjMzE0ZTFkNTUwY2I1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjIyZTViNzliMmE1ZTIxMDViYTc1ZDZkOWZjZWVjMGU0MDc5ZmE3ZTlmY2U5NzJhYjNjMzE0ZTFkNTUwY2I1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGVmZDk1MmViYzEyNGNhZGU4NGY5YmViZjY0NjljMWY4YWI5ZTU0YTMzMmMzYTIwNWE4NWE3MThiNzAzNGI2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNmYzU5MjVlNjNkYTI1MzVjY2I5OWRkYzc4MDJmMTYyOWU4NTNmYTRkMjJjMDI2NDdjMWI0OGM1MGQzNTRlOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c7df5370e924649b95da4d1bd079aaf",
+      "statement": "The openwiki-update caller runs on pushes to main that do not touch openwiki/**, on a weekly Monday schedule, and on manual dispatch; it grants contents and pull-requests write, passes BEDROCK_API_KEY and PSD_AUTOMATION_APP_PRIVATE_KEY, and uses one openwiki concurrency group that cancels in-progress runs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L27",
+          "version": "repo-lines-v1:sha256:f93bc6a9aae6f175114266d533f4e37d82235c49a517f911548504a8d886a94b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e6a39483ca7459fbbf3fd49f9d8190e",
+      "statement": "The security-scan caller runs on pull requests, pushes to main, a weekly schedule, and manual dispatch with read-only contents permission, and passes no secrets.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L1-L17",
+          "version": "repo-lines-v1:sha256:e79363f189e8b502f428059cf592fb3b3dfabc95d6faca9047bd0b22ada647ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JlN2NkZGRkZThmYzhiZmJlNzcxY2NlY2I4OGRhNTIwMzBhYTcyY2RhNTZlMDc4MDAyMGJlMDI0ZTE5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZmM1OTI1ZTYzZGEyNTM1Y2NiOTlkZGM3ODAyZjE2MjllODUzZmE0ZDIyYzAyNjQ3YzFiNDhjNTBkMzU0ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d9217f28fae400d8f08abfcae8dd0f7",
+      "statement": "The claude-review caller runs on pull request opened, synchronize, ready_for_review, and reopened events, is skipped for dependabot[bot] actors, and grants id-token write because the reusable workflow cannot elevate permissions itself.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L1-L17",
+          "version": "repo-lines-v1:sha256:5da26cc5b89f8d114870aec1a54455bd7e52b08a31782e5fa9572aba8caa0d46:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZWI5NzZjZWI0ZDNmMTQwYmU5MTYyNTFjOTllNzIxMGJiOTc1ZjJmYTE5YWE4M2FjNDNlYzIxNGQxMjMxYmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c492a19fe6145d6999ce8c16a8bd504",
+      "statement": "The dependabot-auto-merge caller acts only on pull requests authored by dependabot[bot] and enables squash auto-merge; per its header comment, only patch updates to development dependencies and patch or minor bumps of PSD401/.github shared workflows are merged automatically, and every other Dependabot PR waits for a person.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cab17f71bf5d429b9ee1b43387318747",
+      "statement": "dependabot.yml configures a weekly github-actions update check with a 7-day cooldown, which keeps the SHA-pinned uses references in the workflow callers current.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L9",
+          "version": "repo-lines-v1:sha256:55e3d8398713acb56cd34091017123d75339c06b932bd30c0264ac72aaf14c97:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkwOTUyMGExNmVlYmFhNzAzMDE5M2YzYWNkNGU4ZGQ2Y2UxNjBlODJmYTBiY2Q5OGFjZmY0YjZhYWMwZWMzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgxNmQxYTJkMDdhYWRhMzlmYjY0MDdmYWRhZTFiZWRjYmU5NDNhNTZlNjBlNzJjZGE4ODExOWMyMmZjNWI3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:10:21.655Z"
+  }
+}
