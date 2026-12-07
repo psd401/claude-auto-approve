@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9c230cdec85604c713085928dcc22b728799425874e66ada1d43584e02571652",
+  "claims": [
+    {
+      "id": "claim_3af775c04db3405fa36934d94540f7da",
+      "statement": "The Claude review caller runs on pull_request events of types opened, synchronize, ready_for_review, and reopened, and has no paths filter, concurrency group, or workflow_dispatch trigger.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L1-L4",
+          "version": "repo-lines-v1:sha256:78b0194f6f7f0c7e8e97f5014563faa29f191d19ba71c188a6e8608050010bfb:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhkNTYwZGVkM2JkNjYxZTliYWQzOTEyZThmNTQ3ZGU5Njk0Mzk3MDI0MTM4ODNlODQ1NzFmN2VjODY4YjYyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFmOTQ4MjMwOGI4NTA1ZGJkOTcxMzAwYjk1Y2IyOTUxZjc2YzQzNDc3N2MxNmMwNDA5YzI3ZmI2NWQ3ZTRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTJjMzY5MzVkM2MzNzZiMzc4ZDJkYzM4NmQ4ZmM0MGVjOWRjYTA5YzZiMTdhYjgxOThmNTZmZWFlZDdhMTNiNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_794cba405a194d42bf4d9a93548162de",
+      "statement": "The claude-review job is skipped for dependabot[bot] actors via a job-level if condition, because a Dependabot-triggered caller cannot grant id-token: write to the reusable workflow and would fail with startup_failure; the reusable workflow also self-guards.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L11-L14",
+          "version": "repo-lines-v1:sha256:70224005d6b791de61042034f1e408582deedf76fd965b63cfa22b6461f19d1a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc0YjA0MDM4NjExZTk0NGFiOWU2OGNmNDllYzhhNzY5Yzg2NmE2YjY4OWI5ZjhhYTAwZGZlMzA4MzQ5OGVmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjUyOGE2Y2E1NjI2NTdjOTdkNWQ3NmEyYjNlNGJkNGY4ZTA2ZjMwNzNlMzk0ZmVmYjFlOGY2YTQ3MjZkNjQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U5NDNkN2Y3OWU1NjliNTVmODU4YmU1ZjEzZGQ1MGQ3Y2YwNDEwZWJmZTUyMzVkNDYwZWU2OGJiMmNiMzM3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDNhMWJmZDQ4YTk2NmYyZDZkNDZhZTZkM2UyMDhiNjQ5MWNmOTZhNDEwMjgyMmRiOTVlNGE3YjkxOWY2ZWRmZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b239698cb544e84a3b78288f27e4a03",
+      "statement": "The caller grants contents: read, pull-requests: read, issues: read, and id-token: write, because the organization default token is read-only and a reusable workflow cannot elevate it; id-token: write is the only write-type scope in the file.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L7-L11",
+          "version": "repo-lines-v1:sha256:637838d903c94135096b41e7bc967eb8bb9fcab60a5a2e85180a1e517958c12f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUxNzRmZDI1NWNlNTY3MGI0NzhhZjA0NmNkNDNjNjczNGYyMDY1OWNkMTEyMzg1Zjc1MzMwNzU4M2JmY2RlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc0YjA0MDM4NjExZTk0NGFiOWU2OGNmNDllYzhhNzY5Yzg2NmE2YjY4OWI5ZjhhYTAwZGZlMzA4MzQ5OGVmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI4MmM2ZjFkZDBkZGU5YjI3YWIwYzI0ZGEzODY4ZDEwNzNjNjYyMGJlM2U4NWZhOWY2ZWFmYzJjYzJhMTI3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JhNzViZGQyZDY0NzNjNDg4YTkyYzhhMWU1M2JmMTA3MjcxOGY0YTk4NTZmYzdjMzE3N2NhMjVlYzk4NzBjOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_93f027fb2e164a3c923f03cb2445b39e",
+      "statement": "The caller passes exactly one named secret, BEDROCK_API_KEY, to the reusable workflow and does not use secrets: inherit.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L16-L17",
+          "version": "repo-lines-v1:sha256:60cc54e5d6adfc295f8951368a10636fc6c72cac7cea2bf5f7a1ea6fd7a32524:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzZDRiNjU3NWUwMTgwMGY4MDJhZmJmMDA1YTRkNDE1N2Q0OTU0NTZiNWI1ZmFkNTAzM2JiODBiZDFkOGM4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVlYjk3NmNlYjRkM2YxNDBiZTkxNjI1MWM5OWU3MjEwYmI5NzVmMmZhMTlhYTgzYWM0M2VjMjE0ZDEyMzFiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODA2NTRkMTA2MjAyYjczZGUwYWUyMTE2ZDM4NTAyOTdmNjc4OTU0NDJlN2Q5YmM5NmU2YjE1ZGMzMDUxMThhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fea1cb2967fd4a54b282454a13c3ca2a",
+      "statement": "The reusable workflow PSD401/.github/.github/workflows/reusable-claude-review.yml is pinned to full commit SHA 406c3d2a3881c95086e2b92981b95992e78344d8 with a # v1.21.0 version comment, and its implementation is not vendored in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L15-L15",
+          "version": "repo-lines-v1:sha256:c51340e65d139a3396ed03bd981142b85794be6334291e7059ba2b0881b16bdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUxMzQwZTY1ZDEzOWEzMzk2ZWQwM2JkOTgxMTQyYjg1Nzk0YmU2MzM0MjkxZTcwNTliYTJiMDg4MWIxNmJkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUxMzQwZTY1ZDEzOWEzMzk2ZWQwM2JkOTgxMTQyYjg1Nzk0YmU2MzM0MjkxZTcwNTliYTJiMDg4MWIxNmJkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JhNzViZGQyZDY0NzNjNDg4YTkyYzhhMWU1M2JmMTA3MjcxOGY0YTk4NTZmYzdjMzE3N2NhMjVlYzk4NzBjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBjYzU0ZTVkNmFkZmMyOTVmODk1MTM2OGExMDYzNmZjNmM3MmNhYzdjZWEyYmY1ZjdhMWVhNmZkN2EzMjUyNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_083d015e75c047f696f7c46a833f8c76",
+      "statement": "Dependabot's github-actions ecosystem updates keep SHA-pinned uses references current on a weekly schedule with a seven-day cooldown, which is the mechanism that proposes new pins for this caller.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L9",
+          "version": "repo-lines-v1:sha256:55e3d8398713acb56cd34091017123d75339c06b932bd30c0264ac72aaf14c97:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkwOTUyMGExNmVlYmFhNzAzMDE5M2YzYWNkNGU4ZGQ2Y2UxNjBlODJmYTBiY2Q5OGFjZmY0YjZhYWMwZWMzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgxNmQxYTJkMDdhYWRhMzlmYjY0MDdmYWRhZTFiZWRjYmU5NDNhNTZlNjBlNzJjZGE4ODExOWMyMmZjNWI3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f8d051fe71042a1af3368d8dcaa3433",
+      "statement": "Commit 379536b's message states that the synchronize trigger makes a re-review post only new or unresolved IMPORTANT findings; this is commit-message intent, not behavior verified in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L4-L4",
+          "version": "repo-lines-v1:sha256:4af9482308b8505dbd971300b95cb2951f76c434777c16c0409c27fb65d7e4bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFmOTQ4MjMwOGI4NTA1ZGJkOTcxMzAwYjk1Y2IyOTUxZjc2YzQzNDc3N2MxNmMwNDA5YzI3ZmI2NWQ3ZTRiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFmOTQ4MjMwOGI4NTA1ZGJkOTcxMzAwYjk1Y2IyOTUxZjc2YzQzNDc3N2MxNmMwNDA5YzI3ZmI2NWQ3ZTRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDIyNzc4YjczMTNjY2FkMTEwOTVmYmUxNWM0YjIzYTBkYTBjYjY3M2UyNjk3Mjg4NmQxMTc4YzRiMzg4YzBjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTJjMzY5MzVkM2MzNzZiMzc4ZDJkYzM4NmQ4ZmM0MGVjOWRjYTA5YzZiMTdhYjgxOThmNTZmZWFlZDdhMTNiNiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-07T08:09:32.564Z"
+  }
+}

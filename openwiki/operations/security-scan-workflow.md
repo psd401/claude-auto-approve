@@ -3,7 +3,6 @@ type: Operations Guide
 title: Security Scan Workflow
 description: How the org security scan runs for claude-auto-approve through a thin GitHub Actions caller of an organization-owned reusable workflow, its triggers, read-only permissions, and its full commit SHA pin. Use when the scan does not run or when changing its triggers or permissions.
 tags: [security, github-actions, ci, delivery, operations]
-timestamp: 2026-10-22T05:29:06Z
 openwiki:
   roles: [delivery, operations]
   change_kinds: [ci-workflow, security-scan]
@@ -12,14 +11,21 @@ openwiki:
   test_paths: []
   invariants:
     - The scan job requests only contents: read; it does not inherit secrets.
-    - The reusable scan is pinned to commit 1aa5f5351a78b15f5c71668037f5d35b9613ae41 (v1.0.0), so a new version reaches this repository only through a reviewed pin change.
+    - The reusable scan is pinned to commit 406c3d2a3881c95086e2b92981b95992e78344d8 (v1.21.0), so a new version reaches this repository only through a reviewed pin change.
     - The scan runs on pull requests, pushes to main, a weekly cron, and manual dispatch.
   validation_commands: []
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-07T08:09:32.564Z
+sources:
+  - id: openwiki-source-2ec11422580d5c42b11b6396
+    resource: repo://.github/workflows/security-scan.yml
+generated: { by: "openwiki/0.7.2", at: "2026-12-07T08:09:32.564Z" }
 ---
 
 # Security Scan Workflow
 
-`.github/workflows/security-scan.yml` is the repository's security scan. Like the [OpenWiki caller](wiki-maintenance.md), it is a thin caller: the scan logic lives in `PSD401/.github/.github/workflows/reusable-security-scan.yml`, an organization-owned workflow that is not vendored in this repository. The `uses:` line pins it to commit `1aa5f5351a78b15f5c71668037f5d35b9613ae41` (v1.0.0). This repository's file only decides when the scan runs and what permissions it gets. The pinning policy is in [GitHub Actions pinning and Dependabot](action-pinning-and-dependabot.md).
+`.github/workflows/security-scan.yml` is the repository's security scan. Like the [OpenWiki caller](wiki-maintenance.md), it is a thin caller: the scan logic lives in `PSD401/.github/.github/workflows/reusable-security-scan.yml`, an organization-owned workflow that is not vendored in this repository. The `uses:` line pins it to commit `406c3d2a3881c95086e2b92981b95992e78344d8` (v1.21.0). This repository's file only decides when the scan runs and what permissions it gets. The pinning policy is in [GitHub Actions pinning and Dependabot](action-pinning-and-dependabot.md).
 
 ## When to consult this page
 
@@ -42,7 +48,7 @@ The workflow sets `permissions: contents: read` at the top level and again on th
 
 ## Deliberate choices
 
-- The reusable workflow is pinned to a full commit SHA with a `# v1.0.0` comment. An earlier `@main` reference and its `zizmor: ignore[unpinned-uses]` suppressions were removed in commit `17c715e`. The reason is recorded in [GitHub Actions pinning and Dependabot](action-pinning-and-dependabot.md).
+- The reusable workflow is pinned to a full commit SHA with a `# v1.21.0` comment. An earlier `@main` reference and its `zizmor: ignore[unpinned-uses]` suppressions were removed in commit `17c715e`. The reason is recorded in [GitHub Actions pinning and Dependabot](action-pinning-and-dependabot.md).
 
 ## Invariants for future changes
 

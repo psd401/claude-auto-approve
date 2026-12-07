@@ -33,7 +33,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-986bc1e45e74e27804a1c65e
     resource: repo://test-auto-approve.sh
-generated: { by: "openwiki/0.7.2", at: "2026-11-30T08:10:21.655Z" }
+generated: { by: "openwiki/0.7.2", at: "2026-12-07T08:09:32.564Z" }
 ---
 
 # Design History and Rationale
@@ -95,6 +95,7 @@ Lines 35-36 exit to prompt for an empty Bash command, including a missing `comma
 
 Each rule must match `ToolName(pattern)` or a bare `ToolName`. Any other rule hits `continue` (line 107), so one malformed entry does not disable the valid rules after it. The section at lines 263-281 covers this with `"not a valid rule!!!"` between two valid deny rules.
 
+<!-- openwiki: broken internal link [../domain/rule-matching.md#known-gaps-verified-by-probe] heading anchor "known-gaps-verified-by-probe" does not exist in "../domain/rule-matching.md". Fix the href or restore the target, then delete this comment. -->
 The same parser has a side effect: a rule whose tool name contains a digit, underscore, or colon never matches the `[A-Za-z]+` pattern, so it is silently ignored rather than reported. The rule-matching gap is described in [Rule matching](../domain/rule-matching.md#known-gaps-verified-by-probe).
 
 ### Read/Write/Edit cross-application
@@ -147,6 +148,7 @@ Several operations pages, including [GitHub Actions pinning and Dependabot](../o
 
 ## Open questions and gaps
 
+<!-- openwiki: broken internal link [../domain/rule-matching.md#known-gaps-verified-by-probe] heading anchor "known-gaps-verified-by-probe" does not exist in "../domain/rule-matching.md". Fix the href or restore the target, then delete this comment. -->
 - **Compound commands are matched as whole strings.** Bash matching uses a glob on the full command (line 132). A deny or ask pattern does not see a later segment after `&&`, so `echo hi && sudo rm` is not caught by `Bash(sudo *)`. See the gaps in [Rule matching](../domain/rule-matching.md#known-gaps-verified-by-probe).
 - **Rules with tool names containing digits, underscores, or colons are ignored.** The parser accepts only `[A-Za-z]+` (lines 100-108), so such rules are skipped with no warning.
 - **Substring-based cross-application** (described above) is not covered by any test.
