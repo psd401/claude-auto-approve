@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9492990b236d88fb574fa9dfac335d26ef730a0b47c3bcd890607caa6ba2c518",
+  "claims": [
+    {
+      "id": "claim_b63bb9b88c7c4a2ab9c8a621547fb49b",
+      "statement": "The security scan workflow runs on four triggers: pull_request (no branch filter), push restricted to the main branch, a schedule with cron \"0 9 * * 1\" (Mondays 09:00 UTC), and workflow_dispatch for manual runs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L2-L8",
+          "version": "repo-lines-v1:sha256:16fb2b7aed6033b78e3599748860a9a6fe44f25c415415102083809106b280dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YyZmE3M2YwNzA0ODlkOTcyNGEwMjlkZmI1MDJhYTA4ODUwN2QwODU3OWJiYmNjOTRlZDkzNWMxYTA1MzMxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjBjYmU3Y2RkZGRlOGZjOGJmYmU3NzFjY2VjYjg4ZGE1MjAzMGFhNzJjZGE1NmUwNzgwMDIwYmUwMjRlMTk1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b1a6418ea7d459886c3f48a731d194e",
+      "statement": "The security scan workflow has no paths or paths-ignore filter and no concurrency group, so every matching trigger event starts a run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L1-L17",
+          "version": "repo-lines-v1:sha256:e79363f189e8b502f428059cf592fb3b3dfabc95d6faca9047bd0b22ada647ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JlN2NkZGRkZThmYzhiZmJlNzcxY2NlY2I4OGRhNTIwMzBhYTcyY2RhNTZlMDc4MDAyMGJlMDI0ZTE5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZmM1OTI1ZTYzZGEyNTM1Y2NiOTlkZGM3ODAyZjE2MjllODUzZmE0ZDIyYzAyNjQ3YzFiNDhjNTBkMzU0ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_89a7d9d5d4904a87abb79868f353c0cf",
+      "statement": "The security scan requests only contents: read, both at the workflow top level and on the security-scan job, and passes no secrets block to the reusable scan, so it receives no write scopes or named secrets from this caller.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L10-L16",
+          "version": "repo-lines-v1:sha256:a7e1c01f5e7c977a2b8175ab6b9e54f9db0f642dcbc9ee01d3e1797a563d5601:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUyNjI0N2VkZTAwNmU5YmRhYjljNjg1MDcyODQyNWQxYjQxNjZjYWY1Y2FjNTBjZjA5NTVjNDRkMjRjMWE4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjIyZTViNzliMmE1ZTIxMDViYTc1ZDZkOWZjZWVjMGU0MDc5ZmE3ZTlmY2U5NzJhYjNjMzE0ZTFkNTUwY2I1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjlkNzJmNWNhYWEwMmZjNWIxZDBiMjBkOGJmOGI3ZjJhOTg3MTMyMTExM2Y1YTdmNzI4NDZjNjdkOWUwMjkxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNmYzU5MjVlNjNkYTI1MzVjY2I5OWRkYzc4MDJmMTYyOWU4NTNmYTRkMjJjMDI2NDdjMWI0OGM1MGQzNTRlOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_215fdacd1c39445cb1cb2937a4660e34",
+      "statement": "The security-scan job delegates all scan logic to PSD401/.github reusable-security-scan.yml, pinned to full commit 406c3d2a3881c95086e2b92981b95992e78344d8 with a # v1.21.0 version comment; the reusable workflow is not vendored in this repository and its steps cannot be inspected here.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L13-L17",
+          "version": "repo-lines-v1:sha256:0aa01ff85127c1f113c26a73c04732ec291d7897e846adfba09d54f7d2f87287:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlkODAxNTRlZDQyZmM1Yzc3OWIxMzMxNTc4YjU4Yjg5YzgwMWVhY2U3NGYyNGNkNDhlYjRhMjM1Nzk0MGE5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNmYzU5MjVlNjNkYTI1MzVjY2I5OWRkYzc4MDJmMTYyOWU4NTNmYTRkMjJjMDI2NDdjMWI0OGM1MGQzNTRlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmYxZDcwZDcyYmFkMjMxZDQzYzU3NWFjZWY2OTQ2NTgwZTQzOWM4Nzk3OTRlZDJlYTFmNGE0MDM0MDI0NTE3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-07T08:09:32.564Z"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cf6c34a66afe74b1fd3a8d36610dda75ab5e35069591628c5d89f2ac5d743892",
+  "claims": [
+    {
+      "id": "claim_a7064668ae1845dca4393b421bcb38dd",
+      "statement": "The OpenWiki caller workflow starts on three triggers: a push to main, a weekly schedule at 08:00 UTC on Mondays (cron 0 8 * * 1), and manual workflow_dispatch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L2-L9",
+          "version": "repo-lines-v1:sha256:b032cf03ac0bb6e21d66a5d627721631596bc977f2444fa9887807e9b955fafe:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFjYzc5ZDA1NjkxNDFiMjQ3M2ExNjU0ZWUxMjQxN2M3NjJjOGU1YjU0MzZhODlkNjkyYzA1MGM5YzdhZWFhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDYwMjc4N2FmNmRjYzA4MzRkZTEyMWNiYjFjYjk1Zjk0NTliNzIxZWFiMDM0OWYxMDUwMWI5OTZjMWM3N2ZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGI1NTlkMWY2NjExNDk0MDNiNDNiYTJiMDU4OTZlODEyOWNmYzkyNGVhMTFhNGUxNmE5YjZmZjAwZjNhZWE0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_169d3db9849c4865a4709de5817973c1",
+      "statement": "The paths-ignore filter for openwiki/** is attached only to the push trigger; scheduled and manual runs are not filtered by changed paths, and a push is excluded only when every changed file is under openwiki/**.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L4-L9",
+          "version": "repo-lines-v1:sha256:23979b2ad15fff18df4456c7ce3087832f782c5d28e8b7e43613b54ffb94286a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwZTJkZGFhNjYyMjlmMDA4YTI5ZDEyOGQzMGFkOWEyOTUyNTZmODU0YmFkZjMyNDA5YWQwNDcyNGI1MDU2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFjYzc5ZDA1NjkxNDFiMjQ3M2ExNjU0ZWUxMjQxN2M3NjJjOGU1YjU0MzZhODlkNjkyYzA1MGM5YzdhZWFhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzc2ZGIwNGI2YjZkMTMzNGU4ZGQ0NzBlNzBjMWUwMTVlZWQyNzk3NTRmNDY0MzRmMjIxNGQwYTg1OGUxNmY1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGI1NTlkMWY2NjExNDk0MDNiNDNiYTJiMDU4OTZlODEyOWNmYzkyNGVhMTFhNGUxNmE5YjZmZjAwZjNhZWE0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_459b4a15832345e2912d0906297f56ff",
+      "statement": "All runs of the OpenWiki caller share the concurrency group openwiki with cancel-in-progress set to true, so a newer run cancels an in-progress older run rather than queuing behind it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L11-L15",
+          "version": "repo-lines-v1:sha256:97012a7b78877613b0485bda39380b29adc4ec592ef6b1cee7be6b06aba6c650:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU3ODQ4MjdkZmQxZGYyZGEyMjY4YzJjYzJhMzMzNWQ1Yzc3NzA5MDI0ZWNkZjhkMGRjZWJkNTFmZWJmMzFlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhNzk2YTAxZjg0NThjODk5ZDViMjI4OTBlNWRmNDQ4MDNjYTRkODAxN2MzODc4ZDdmODc5NDQ0OTEyMGM4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTg2NzgyMmY2NDRlYWRjZGJlZWI1YzczZGQzNWE5ODE5MDU2Y2MyMzJjOTMzOTlmMDBhZTRhYTBjYzVhYmNiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTE4ZTE1NGU0YWJlNzE5ZDFkMWYyMDY5NzEyODlhNTllOWY4OWFmZWQ3M2JkNzIwNWUwMDE1MTVlMjJhMzVmYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9cc223a10b3b4c21bb19b46f130b477b",
+      "statement": "The openwiki job requests contents: write and pull-requests: write, and the inline comment states the calling repository must grant them because the organization default token is read-only.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L18-L21",
+          "version": "repo-lines-v1:sha256:bb32ed7d01d8c4f653bbc8a8ccfb2e2dabb86716893fc0574f8705c723a409d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcyMmE1MjM1ZWY4ZDFmZGM0MzUyZjQwNDEwZjYyZjkyODNiMmE4MWUzOTgyZjFhZDc1M2FiYTE0MTU3MTJmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU3MDc5ZWRhMmRjNzI5MDk2MWZkNzI4ODQyYmJjM2MzZDBiMjEyNTUzMjQ1MTI3OGQxYWE3NTU3MzdkZGIzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDljMWI0N2U1NzQyYThjYzA2MTBmZWVjYmVmOTBjMWY2MGI3ZjNiYzg3NDhhZmIzM2Q2MjQ4OWQ0MTNjMjhlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjU2ZTMwNDNhNDAyMGZkZTYxM2RjYTAzZTdlMTVjMjQwMDMzMjE0ZmU0ZTFhZTgyMjc1MTNkYWQzM2I4MDhiNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc14cf122d9049e6ac7cd2a11aa3a25e",
+      "statement": "The job calls the organization-owned reusable workflow reusable-openwiki.yml pinned to full commit 406c3d2a3881c95086e2b92981b95992e78344d8 with version comment v1.21.0, passing base_branch main; the reusable workflow is not vendored in this repository, so the generation logic lives outside it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L22-L24",
+          "version": "repo-lines-v1:sha256:b56e3043a4020fde613dca03e7e15c240033214fe4e1ae8227513dad33b808b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE5YjU2ZTExZTJmYTYyMmJkOTkxZTQ4OTA2MGM2ZmJlZjQyNjBmMzhjOGY1NTQ0ZDQ1NGZjYjUyMjcwMGRmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdjZGRlNDE1OGUyN2IzNTIyMzE1MzdjOTE2OTcyZDI4ZjU2NTFkMjZkYTRiZWNkMzYzZjQ4MDU1ZDZhMGJiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNjZTM4N2RiOTExNjM2YjU1NGYyNzhkZTAxM2NkYjBjZjc1N2ExZWViYTk2ZjVkYzZjYWU2Yjc0NmM1YWEwMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_98d5bf2db3b64d1ba8647cdba7e6b9c4",
+      "statement": "The caller passes exactly two secrets by name, BEDROCK_API_KEY and PSD_AUTOMATION_APP_PRIVATE_KEY, and does not use secrets: inherit, so the reusable workflow receives no other organization or repository secrets through this caller.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L25-L27",
+          "version": "repo-lines-v1:sha256:8cce387db911636b554f278de013cdb0cf757a1eeba96f5dc6cae6b746c5aa02:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzZDRiNjU3NWUwMTgwMGY4MDJhZmJmMDA1YTRkNDE1N2Q0OTU0NTZiNWI1ZmFkNTAzM2JiODBiZDFkOGM4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YzYTFhYzczYzU3ZGJiYzkzMDJkYzI5NDE5ZDkwZGZkZDI1ZGJjNWJhZjc1NDk0ZTNmYjQ2NjE0ZWZkOWY3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjU2ZTMwNDNhNDAyMGZkZTYxM2RjYTAzZTdlMTVjMjQwMDMzMjE0ZmU0ZTFhZTgyMjc1MTNkYWQzM2I4MDhiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c383437689284c999efc23918247b4d7",
+      "statement": "The repository-root AGENTS.md contains an OpenWiki block stating that the scheduled OpenWiki GitHub Actions workflow refreshes the repository wiki and that generated openwiki/ pages should not be hand-edited unless explicitly asked, preferring source or docs updates that let OpenWiki regenerate.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L14-L14",
+          "version": "repo-lines-v1:sha256:ab53953bfb72c1262bbae2eaca72cabf1af49927a0bba1157b2d5bdb285c4bd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI1Mzk1M2JmYjcyYzEyNjJiYmFlMmVhY2E3MmNhYmYxYWY0OTkyN2EwYmJhMTE1N2IyZDViZGIyODVjNGJkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI1Mzk1M2JmYjcyYzEyNjJiYmFlMmVhY2E3MmNhYmYxYWY0OTkyN2EwYmJhMTE1N2IyZDViZGIyODVjNGJkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjZjYjMwYThmOTQ4MTMxNDkwODJmM2RjYjkxOWRiMTJmMjIwYjMxYTI5NWZiZWU5NTM1MWNmOGYxNGJhZGEyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA4OWRmOTNmOGJhNTdhNGRkYmZkOGYwMTM5NjJjMzk3OGNlNGRiNjgxOTljNGRhNjY2NjQ5YjA5OTZjZWRhOSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-07T08:09:32.564Z"
+  }
+}
