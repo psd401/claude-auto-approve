@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:878a09bd40461c1a7be25a971fc879b4bebc4a1ea448cbebfa888c9f4350970a",
+  "pageVersion": "sha256:a72176f406f376f933255a906bcfa73d3853ba9c746514f2c20f574dba0d58b2",
   "claims": [
     {
       "id": "claim_f85421cbdbf649208f59728effac3225",
@@ -121,10 +121,20 @@
           "version": "repo-lines-v1:sha256:1d95fc04a80c952f49ce4188627c53b0fbe8c44041b952d592acd1de99861466:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5NWZjMDRhODBjOTUyZjQ5Y2U0MTg4NjI3YzUzYjBmYmU4YzQ0MDQxYjk1MmQ1OTJhY2QxZGU5OTg2MTQ2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5NWZjMDRhODBjOTUyZjQ5Y2U0MTg4NjI3YzUzYjBmYmU4YzQ0MDQxYjk1MmQ1OTJhY2QxZGU5OTg2MTQ2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk2MzdmMDY4ZGFjYzA4MmE2ZTkyYTAzOGJmZDJhNzIzYjQ0ZGQyMGZhZTZjOWM2OTI4ZTQ0Y2JjZDQ1MzZhOSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_a02237a1a48f4fa19212f1013c290d0a",
+      "statement": "The github-actions Dependabot entry sets a 7-day cooldown default, and its cooldown.exclude entry \"PSD401/.github/*\" exempts the organization's own PSD401/.github reusable workflows from that wait, so only those reusables can be proposed as soon as Dependabot sees a new release while every other action keeps the 7-day cooldown.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L4-L14",
+          "version": "repo-lines-v1:sha256:f53825685a4bfe3d9568aff3a109ac0a5df3376b9073a2045ff0078573767f70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NmRmNmFlYTk0NjQxNjU2OGE1MDJiMDI2MGM4MDZmN2FkZmY3NGVhMzQyMjIxNDZjNjY5Y2I3MzJhNjlmYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOTI0Mjg3N2RlMzk2OTJhZDkwMDUxMzg0YTc3ZDRhY2I5NzhjODMzZWNmZmZkOGJlYzA5ZTUzNzFlZTBlYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZjA3ZWI3ZjIxNTA4OTM4NGY0MmZjOTBhMTY1NDRkNmQyNjQ3NzI0YmNkNzZiZTY0ZTBlOGZlNWYxYTUwNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-14T08:10:46.495Z"
+    "at": "2026-12-21T08:08:30.348Z"
   }
 }

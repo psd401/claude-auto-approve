@@ -6,7 +6,7 @@ tags: [design, history, rationale, security]
 openwiki:
   roles: [architecture, repository]
   change_kinds: [design-rationale, regression-history]
-  source_paths: [auto-approve-safe.sh, test-auto-approve.sh, README.md, .github/workflows/openwiki-update.yml, .github/workflows/claude-review.yml]
+  source_paths: [auto-approve-safe.sh, test-auto-approve.sh, README.md, .github/workflows/openwiki-update.yml, .github/workflows/claude-review.yml, .github/dependabot.yml]
   symbols: [AskUserQuestion guard, jq empty settings validation, TOOL_INPUT whitespace trim]
   test_paths: [test-auto-approve.sh]
   invariants:
@@ -15,7 +15,7 @@ openwiki:
   validation_commands: ["./test-auto-approve.sh"]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-14T08:10:46.495Z
+    at: 2026-12-21T08:08:30.348Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -33,7 +33,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-986bc1e45e74e27804a1c65e
     resource: repo://test-auto-approve.sh
-generated: { by: "openwiki/0.7.2", at: "2026-12-14T08:10:46.495Z" }
+generated: { by: "openwiki/0.7.2", at: "2026-12-21T08:08:30.348Z" }
 ---
 
 # Design History and Rationale
@@ -133,6 +133,10 @@ Entries marked *(unverified in this checkout)* come from earlier revisions of th
 - `dependabot-auto-merge.yml` points at `fee7c33b6f3f1d4cb522d9a1241862da643d3874` (`# v1.23.0`).
 
 `.github/dependabot.yml` checks `github-actions` weekly, with a 7-day cooldown before proposing an update. The earlier move from `@main` to SHA pins, commit `17c715e`, and the reason it gives (a `@main` reference runs any merge to the organization's reusable workflows immediately, with this repository's permissions and secrets) are *(unverified in this checkout)*.
+
+**Cooldown exclusion for `PSD401/.github` reusables.** The cooldown block sets `default-days: 7` and then lists `"PSD401/.github/*"` under `exclude` (lines 8-14). Dependabot proposes updates for the organization's own reusable workflows without waiting out the seven days; every other action keeps the cooldown. The comment in the file gives the reason: the organization's reusables skip the cooldown under `standards/04` rule 4 of the psd-dev-standards set, which attributes the decision to Kris, dated 2026-12-17. That standard is not in this checkout, so the rule text and the decision date are *(unverified in this checkout)*. The file comment also explains the pattern. Dependabot names each such dependency `PSD401/.github/.github/workflows/<file>.yml` and matches the pattern case-sensitively, so the entry uses the same owner casing as the `uses:` lines. The commit that introduced the exclusion is not recorded in this checkout.
+
+The exclusion has a practical effect on the auto-merge rule below. A patch or minor bump of a `PSD401/.github` reusable is proposed as soon as it is released, and [dependabot-auto-merge.yml](../../.github/workflows/dependabot-auto-merge.yml) can merge it once required checks pass. The seven-day wait does not apply to those bumps. This is an inference from the two files, and no test or workflow in the checkout exercises it.
 
 **Dependabot auto-merge.** `.github/workflows/dependabot-auto-merge.yml` turns on auto-merge with squash for Dependabot pull requests that contain only patch updates to development dependencies, or patch or minor bumps of the shared `PSD401/.github` workflows. Every other Dependabot pull request waits for a person. The file comment states this rule and cites the organization standard for security pinning. ([dependabot-auto-merge.yml](../../.github/workflows/dependabot-auto-merge.yml), lines 1-18)
 
