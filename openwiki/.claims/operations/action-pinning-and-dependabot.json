@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:580ba58c9ca57d73e5ff4b72fd80b6958c9872358bf17b8e2475630e765dc5d6",
+  "pageVersion": "sha256:96a528146d672c9d80b2825d83925ad02e767eeb63978112a3b81456b3868b9b",
   "claims": [
     {
       "id": "claim_47850879f62c4fb492730f19316f5d06",
@@ -82,7 +82,7 @@
     },
     {
       "id": "claim_0133a144022b4acaaa0d7ac5b1b2fbf6",
-      "statement": "The Dependabot configuration has a single github-actions update entry scanning directory / on a weekly schedule, with cooldown default-days 7 so new versions are proposed only after a week of publication.",
+      "statement": "The Dependabot configuration has a single github-actions update entry scanning directory / on a weekly schedule, with cooldown default-days 7, so newly released versions of actions not covered by the cooldown exclusion are proposed only after a week of publication.",
       "evidence": [
         {
           "resource": "repo://.github/dependabot.yml#L3-L9",
@@ -135,10 +135,24 @@
           "version": "repo-lines-v1:sha256:85cda344cb9abf3efd220d6fd838a21f1dcc65af60adae808856dbf11b4a7230:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMyMzRhMjBmNDdiODY2YTVmZjUyM2E5NDU2ZDFiYTdkOWMyZDM3ZDk4YjQwNmNkZTI2MDU5MjMzZjkwYTQ1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZmOTMxMWQ1NzcxNWUzN2ExZWQ0NmVkNWM4NWY2ODM1OWQxODRlYzBjZDI3NzZkY2NhYzIxMzBiM2FkOTNjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI3YWIzOWU5ZDY0OTVjYjlmMmI0ZmFhZjRmOTdkYzFlYWQ5ZjJhZWMyNTUxMGI3ZGVkYjI1OTQyODdiZDgzNyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_7ba04b4fedc44c8496ae7fdffc64aca2",
+      "statement": "The github-actions Dependabot entry sets cooldown.exclude to \"PSD401/.github/*\", exempting the organization's own PSD401/.github reusable workflows from the 7-day cooldown; the file comment attributes this to standards/04 rule 4. Dependabot names each such reusable as PSD401/.github/.github/workflows/<file>.yml and matches the pattern case-sensitively, so the owner casing must match the uses: lines.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L8-L14",
+          "version": "repo-lines-v1:sha256:8409af4eb674d6b24ee0aa54b7def5929d040ddb4b5b1c4f837db500c129be33:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY3MmM2ZmM0NjI1ZjNjNzYzZjUwMzY2NGQ1N2I5YmQyMzAzOThhZGE2YjVkZDFkN2Y2ZTAxNTY0OTA0MWMyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI5MjQyODc3ZGUzOTY5MmFkOTAwNTEzODRhNzdkNGFjYjk3OGM4MzNlY2ZmZmQ4YmVjMDllNTM3MWVlMGVhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmEyNTg0MTgwNGU2YmQ1ZDlhNDAzNzdjNzg4MzJhM2FhZTBhNjFmM2ViYzZkZWQ3YWIyNzM2NDA3NWMzN2EyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L15-L15",
+          "version": "repo-lines-v1:sha256:c51340e65d139a3396ed03bd981142b85794be6334291e7059ba2b0881b16bdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUxMzQwZTY1ZDEzOWEzMzk2ZWQwM2JkOTgxMTQyYjg1Nzk0YmU2MzM0MjkxZTcwNTliYTJiMDg4MWIxNmJkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUxMzQwZTY1ZDEzOWEzMzk2ZWQwM2JkOTgxMTQyYjg1Nzk0YmU2MzM0MjkxZTcwNTliYTJiMDg4MWIxNmJkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JhNzViZGQyZDY0NzNjNDg4YTkyYzhhMWU1M2JmMTA3MjcxOGY0YTk4NTZmYzdjMzE3N2NhMjVlYzk4NzBjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBjYzU0ZTVkNmFkZmMyOTVmODk1MTM2OGExMDYzNmZjNmM3MmNhYzdjZWEyYmY1ZjdhMWVhNmZkN2EzMjUyNCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-07T08:09:32.564Z"
+    "at": "2026-12-21T08:08:30.348Z"
   }
 }

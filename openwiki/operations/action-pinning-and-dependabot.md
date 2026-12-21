@@ -1,23 +1,20 @@
 ---
 type: Operations Guide
 title: GitHub Actions Pinning, Dependabot, and Auto-Merge
-description: How every GitHub Actions uses reference in this repository's workflows is pinned to a full commit SHA with a version comment, how the github-actions Dependabot entry keeps those pins current with a 7-day cooldown, and how the Dependabot auto-merge caller enables squash auto-merge for qualifying Dependabot pull requests. Use when changing a uses line, bumping a reusable workflow, or handling a Dependabot pull request.
+description: How every GitHub Actions uses reference in this repository's workflows is pinned to a full commit SHA with a version comment, how the github-actions Dependabot entry keeps those pins current with a 7-day cooldown that excludes the organization's own `PSD401/.github` reusable workflows, and how the Dependabot auto-merge caller enables squash auto-merge for qualifying Dependabot pull requests. Use when changing a uses line, bumping a reusable workflow, or handling a Dependabot pull request.
 tags: [github-actions, supply-chain, ci, delivery, operations, dependabot, auto-merge]
 openwiki:
   roles: [delivery, operations]
   change_kinds: [dependency-pinning, ci-workflow]
   source_paths: [.github/dependabot.yml, .github/workflows/claude-review.yml, .github/workflows/dependabot-auto-merge.yml, .github/workflows/openwiki-update.yml, .github/workflows/security-scan.yml]
-  symbols: [uses reference, package-ecosystem github-actions, cooldown default-days, merge_method squash, psd_reusable_pins]
+  symbols: [uses reference, package-ecosystem github-actions, cooldown default-days, cooldown exclude, PSD401/.github/*, merge_method squash, psd_reusable_pins]
   test_paths: []
   invariants:
     - Every uses reference in .github/workflows is a full 40-character commit SHA followed by a same-line version comment.
     - No uses reference points at @main, and no zizmor unpinned-uses suppression remains.
-    - Dependabot checks github-actions weekly and waits 7 days before proposing an update.
+    - Dependabot checks github-actions weekly and waits 7 days before proposing an update, except for PSD401/.github reusable workflows, which the cooldown.exclude entry "PSD401/.github/*" exempts.
     - The github-actions Dependabot entry is kept; without it the pins stop receiving updates.
   validation_commands: ["grep -rn 'uses:' .github/workflows", "grep -rn '@main' .github/workflows"]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-07T08:09:32.564Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -29,7 +26,10 @@ sources:
     resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-2ec11422580d5c42b11b6396
     resource: repo://.github/workflows/security-scan.yml
-generated: { by: "openwiki/0.7.2", at: "2026-12-07T08:09:32.564Z" }
+generated: { by: "openwiki/0.7.2", at: "2026-12-21T08:08:30.348Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-21T08:08:30.348Z
 ---
 
 # GitHub Actions Pinning, Dependabot, and Auto-Merge
@@ -61,7 +61,12 @@ The reusable workflow files are not in this repository, so their contents at any
 
 - `package-ecosystem: github-actions` with `directory: /`, so Dependabot scans the workflow files at the repository root.
 - `schedule.interval: weekly`.
-- `cooldown.default-days: 7`, so a newly released version is proposed only after it has been published for a week.
+- `cooldown.default-days: 7`, so a newly released version of any other action is proposed only after it has been published for a week.
+- `cooldown.exclude: ["PSD401/.github/*"]`, which exempts the organization's own reusable workflows from the 7-day wait.
+
+The file comment gives the rationale: the organization's own `PSD401/.github` reusables skip the cooldown under `standards/04` rule 4, while all other actions keep `default-days: 7`. So a new `PSD401/.github` release can be proposed as soon as Dependabot sees it, while a release of any other action waits a week.
+
+Dependabot names each organization reusable as `PSD401/.github/.github/workflows/<file>.yml`, and it matches the exclude pattern case-sensitively. The pattern therefore uses the same owner casing as the `uses:` lines (`PSD401`). If the owner were written with different casing, the pattern would not match those names and the 7-day cooldown would apply to the organization's reusables.
 
 Dependabot proposes the version bumps that move each SHA pin in the workflow files. Those bumps are the route by which updates from the organization's reusable workflows reach this repository. No other update entry (for example, a second ecosystem or a grouping rule) exists in the file.
 
@@ -111,6 +116,7 @@ The commit message also records an external dependency: the organization securit
 - Do not reintroduce `@main`, a tag without a SHA, or `zizmor` suppressions for `unpinned-uses`.
 - When you bump a pin by hand, update the SHA and its version comment together. Check that the three review, wiki, and scan callers still agree on the reusable workflow version, and that the auto-merge caller's separate pin is intentional.
 - Keep the github-actions Dependabot entry. Without it, the pins stop receiving updates.
+- Keep the `cooldown.exclude` entry `"PSD401/.github/*"` with the owner written exactly as the `uses:` lines write it. Do not add exclusions for third-party actions; they keep the 7-day cooldown.
 - Keep the auto-merge caller's author gate and its `contents: write` and `pull-requests: write` request scoped to the job, not the workflow.
 
 ## Focused validation
