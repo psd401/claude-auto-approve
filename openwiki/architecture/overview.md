@@ -14,8 +14,8 @@ openwiki:
     - Rules live in the user's settings.json, not in this repository.
   validation_commands: ["./test-auto-approve.sh"]
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-11-30T08:10:21.655Z
+  - by: openwiki/0.9.0
+    at: 2026-12-28T08:08:22.432Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -33,7 +33,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-986bc1e45e74e27804a1c65e
     resource: repo://test-auto-approve.sh
-generated: { by: "openwiki/0.7.2", at: "2026-11-30T08:10:21.655Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:08:22.432Z" }
 ---
 
 # Architecture Overview
@@ -104,12 +104,14 @@ The four workflows in `.github/workflows/` are not part of the hook. They do not
 
 | Caller | Trigger and scope | Reusable workflow (external) | Detailed page |
 |---|---|---|---|
-| `openwiki-update.yml` | Push to `main` excluding `openwiki/**`, weekly Monday schedule, manual dispatch. Grants `contents: write` and `pull-requests: write`. Shares one `openwiki` concurrency group with cancel-in-progress. | `reusable-openwiki.yml` at v1.21.0 | [Wiki maintenance](../operations/wiki-maintenance.md) |
-| `security-scan.yml` | Pull requests, push to `main`, weekly Monday schedule, manual dispatch. Read-only `contents`. | `reusable-security-scan.yml` at v1.21.0 | [Security scan workflow](../operations/security-scan-workflow.md) |
-| `claude-review.yml` | Pull request `opened`, `synchronize`, `ready_for_review`, `reopened`. Skipped for `dependabot[bot]`. Grants `id-token: write`. | `reusable-claude-review.yml` at v1.21.0 | [Claude review workflow](../operations/claude-review-workflow.md) |
-| `dependabot-auto-merge.yml` | Pull requests authored by `dependabot[bot]`. Enables squash auto-merge for patch updates to development dependencies and patch or minor bumps of the shared workflows. Other Dependabot PRs wait for a person. | `reusable-dependabot-auto-merge.yml` at v1.23.0 | [Action pinning and Dependabot](../operations/action-pinning-and-dependabot.md) |
+| `openwiki-update.yml` | Push to `main` unless every changed file is under `openwiki/**`, weekly Monday schedule (08:00 UTC), manual dispatch. Grants `contents: write` and `pull-requests: write`. Shares one `openwiki` concurrency group with cancel-in-progress. | `reusable-openwiki.yml` at `498efc8d…` (v1.25.0) | [Wiki maintenance](../operations/wiki-maintenance.md) |
+| `security-scan.yml` | Pull requests, push to `main`, weekly Monday schedule (09:00 UTC), manual dispatch. Read-only `contents` at workflow and job level. Passes no secrets. | `reusable-security-scan.yml` at `498efc8d…` (v1.25.0) | [Security scan workflow](../operations/security-scan-workflow.md) |
+| `claude-review.yml` | Pull request `opened`, `synchronize`, `ready_for_review`, `reopened`. Skipped for `dependabot[bot]` actors. Grants `contents: read`, `pull-requests: write` and `issues: read`; no `id-token` grant. | `reusable-claude-review.yml` at `599c4f15…` (v1.28.4) | [Claude review workflow](../operations/claude-review-workflow.md) |
+| `dependabot-auto-merge.yml` | Pull requests authored by `dependabot[bot]`. Grants `contents: write` and `pull-requests: write`, and calls the reusable with `merge_method: squash` and `psd_reusable_pins: true`. The reusable decides which updates qualify for auto-merge; other Dependabot PRs wait for a person. | `reusable-dependabot-auto-merge.yml` at `498efc8d…` (v1.25.0) | [Action pinning and Dependabot](../operations/action-pinning-and-dependabot.md) |
 
-`.github/dependabot.yml` is not a workflow. It configures a weekly `github-actions` update check with a 7-day cooldown, so the SHA pins in the four callers are refreshed. The same page covers this file.
+The claude-review caller pins a newer reusable (v1.28.4) than the other three (v1.25.0). Each pin is a full commit SHA with a version comment, so the version must be read from the file, not from this table alone.
+
+`.github/dependabot.yml` is not a workflow. It configures a weekly `github-actions` update check with a 7-day default cooldown. It excludes `PSD401/.github/*` from that cooldown, so updates to the org's own reusable workflows are not delayed. The SHA pins in the four callers are refreshed by this check. The same page covers this file.
 
 Two callers pass repository secrets through to the reusable workflows: `openwiki-update.yml` passes `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY`, and `claude-review.yml` passes `BEDROCK_API_KEY`. Nothing in `.github/workflows/` runs `test-auto-approve.sh`, so the harness is a local validation step.
 
